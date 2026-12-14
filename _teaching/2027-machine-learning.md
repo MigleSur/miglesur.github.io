@@ -1,5 +1,5 @@
 ---
-title: "Machine learning for life sciences for Bioinformatics MSc students 2026"
+title: "Machine learning for life sciences for Bioinformatics MSc students 2027"
 collection: teaching
 type: "Bioinformatics Master's course"
 permalink: /teaching/2027-ml
