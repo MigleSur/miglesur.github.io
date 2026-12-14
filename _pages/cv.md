@@ -55,7 +55,7 @@ Education
   * University of Gothenburg, Gothenburg, Sweden
 
 
-Publications
+Publications (first-author)
 ======
   <ul>{% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
