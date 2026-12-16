@@ -11,4 +11,4 @@ location: "Life Sciences Center, Vilnius University"
 
 A series of lectures for bioinformatics MSc students for machine learning. (Placeholder)
 
-<iframe src="https://docs.google.com/presentation/d/1zlkzX1SnEP1ycQ-RURowZLpF_Q8hXP7WWkxdsevErks/embed?start=false&loop=false&delayms=60000" frameborder="0" width="480" height="299" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+<iframe src="https://docs.google.com/presentation/d/1mWA7xQ3UKkXCcMDB6uz8W4GPFcC3djZz1OCCCFdwp9w/embed?start=false&loop=false&delayms=60000" frameborder="0" width="480" height="299" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
