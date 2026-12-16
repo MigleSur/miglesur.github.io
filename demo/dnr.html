@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ištraukime DNR iš braškės</title>
+<meta name="claude:search" content="Interaktyvi iliustracija lietuvių kalba: žingsnis po žingsnio iš braškės išgaunama DNR – trinama, pilamas muilas, druska, šaltas spiritas, susukami balti DNR siūlai ir priartinama iki dvigubos spiralės. Du režimai: pradinukams ir gimnazistams, su palyginimu, kaip tai daroma laboratorijoje. Primena virtualų laboratorinį darbą.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3f4,#2a1016);--ink:light-dark(#2b1418,#fde8eb);--soft:light-dark(#7a4a52,#e3b5bd);--red:#e8364e;--leaf:#2e9e5b;--card:light-dark(#fff,#3a1820);--line:light-dark(#f3cfd5,#5a2a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+body[data-m=p] .g,body[data-m=g] .p{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-m="p">
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px clamp(16px,3vw,32px);background:var(--red);color:#fff}
+.top a{color:#fff;font-weight:800;text-decoration:none;padding:10px 0}
+.mode{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.mode button{border:0;background:none;color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;min-height:40px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--red)}
+</style>
+<header class="top"><a href="index.html">← Į pradžią</a><div class="mode" role="group" aria-label="Kam rodome"><button data-m="p">Pradinukams</button><button data-m="g">Gimnazistams</button></div></header>
+
+<style>
+.hero{padding:22px clamp(16px,3vw,32px) 8px;max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(34px,6vw,54px);color:var(--red)}
+.hero p{margin:6px 0 0;color:var(--soft);font-size:18px;max-width:60ch}
+.lab{display:grid;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;max-width:1240px;margin:14px auto 0;padding:0 clamp(16px,3vw,32px)}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:linear-gradient(#ffe5e9 0 78%,#d39a6a 78%);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(120,20,40,.15)}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#helix{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1s;background:radial-gradient(circle,#1b1030,#0b0616)}
+#helix.on{opacity:1}
+.tap{cursor:pointer}
+.glow{animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffb703) drop-shadow(0 0 4px #ffb703)}}
+.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translate(-6px,2px)}75%{transform:translate(6px,-2px)}}
+.side{display:flex;flex-direction:column;gap:14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:28px;height:8px;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--red)}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 6px 18px rgba(120,20,40,.08)}
+.card h2{font-size:30px;color:var(--red)}
+.say{font-size:21px;font-weight:700;margin:8px 0 0}
+.why{margin:10px 0 0}
+.inlab{border-left:5px solid var(--leaf);padding:10px 14px;background:light-dark(#eaf7ef,#183326);border-radius:0 14px 14px 0;margin-top:12px}
+.inlab b{color:var(--leaf)}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.big{border:0;background:var(--red);color:#fff;font-weight:800;font-size:22px;padding:14px 26px;border-radius:999px;min-height:56px;box-shadow:0 5px 0 #a81d33;transition:transform .1s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #a81d33}
+.big:disabled{opacity:.5;cursor:default}
+.ghost{border:2px solid var(--red);background:none;color:var(--red);font-weight:800;padding:12px 20px;border-radius:999px;min-height:56px}
+.meter{height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter div{height:100%;width:0;background:var(--red);transition:width .2s}
+#scope{width:170px;height:170px;border-radius:50%;border:8px solid #333;background:#fbfff5;flex:none}
+.scoper{display:flex;gap:14px;align-items:center}
+.scoper p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="hero">
+<h1>Ištraukime DNR iš braškės!</h1>
+<p class="p">Kiekviename gyvame daikte slepiasi DNR – gyvybės receptų knyga. Ją galima pamatyti savo akimis, ir tam užtenka virtuvės!</p>
+<p class="g">DNR – ilga molekulė, kurioje užrašyta visa informacija apie organizmą. Ją išgauname tokiais pat principais tiek virtuvėje, tiek laboratorijoje.</p>
+</section>
+<div class="lab">
+<div class="stage">
+<svg id="sc" viewBox="0 0 800 460" aria-label="Virtuvės laboratorija">
+<defs>
+<clipPath id="bagClip"><rect x="112" y="152" width="276" height="246" rx="28"/></clipPath>
+<clipPath id="glassClip"><path d="M522 252 L638 252 L630 398 L530 398Z"/></clipPath>
+<symbol id="seed" viewBox="-4 -6 8 12"><ellipse rx="3" ry="5" fill="#ffd86b"/></symbol>
+</defs>
+<!-- shelf -->
+<rect x="440" y="200" width="360" height="12" rx="4" fill="#b5764a"/>
+<!-- bag -->
+<g id="bag">
+<rect x="110" y="150" width="280" height="250" rx="30" fill="rgba(255,255,255,.55)" stroke="#9fb7c4" stroke-width="4"/>
+<g clip-path="url(#bagClip)">
+<rect id="bagLiq" x="110" y="278" width="280" height="122" fill="#f2687c" opacity=".75" style="transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.4s"/>
+<g id="bubbles" opacity="0" style="transition:opacity 1s"></g>
+<g id="mush" opacity="0">
+<circle cx="190" cy="372" r="26" fill="#d62b44"/><circle cx="240" cy="380" r="22" fill="#e8364e"/><circle cx="292" cy="370" r="30" fill="#c9243c"/><circle cx="340" cy="378" r="22" fill="#e8364e"/><circle cx="215" cy="352" r="16" fill="#f0566b"/><circle cx="318" cy="346" r="17" fill="#f0566b"/><circle cx="262" cy="350" r="14" fill="#d62b44"/>
+<circle cx="230" cy="372" r="3" fill="#ffd86b"/><circle cx="300" cy="360" r="3" fill="#ffd86b"/><circle cx="335" cy="372" r="3" fill="#ffd86b"/><circle cx="200" cy="360" r="3" fill="#ffd86b"/><circle cx="270" cy="384" r="3" fill="#ffd86b"/>
+</g>
+</g>
+<rect x="104" y="138" width="292" height="16" rx="8" fill="#3fb6c8"/>
+<text x="250" y="133" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="16" fill="#6b8794">užspaudžiamas maišelis</text>
+</g>
+<!-- berry -->
+<g id="berryWrap" style="transform:translate(0,-215px);transition:transform .9s cubic-bezier(.3,1.4,.6,1)">
+<g id="berry" class="tap" style="transform-box:fill-box;transform-origin:center bottom;transition:transform .15s,opacity .3s">
+<path d="M290 398 C228 370 214 318 234 296 C252 276 328 276 346 296 C366 318 352 370 290 398Z" fill="#e8364e"/>
+<path d="M300 300 C330 296 340 320 336 340" stroke="#ff8a9b" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
+<g fill="#ffd86b"><ellipse cx="258" cy="318" rx="3" ry="5"/><ellipse cx="282" cy="312" rx="3" ry="5"/><ellipse cx="308" cy="316" rx="3" ry="5"/><ellipse cx="270" cy="340" rx="3" ry="5"/><ellipse cx="296" cy="338" rx="3" ry="5"/><ellipse cx="322" cy="342" rx="3" ry="5"/><ellipse cx="282" cy="362" rx="3" ry="5"/><ellipse cx="306" cy="362" rx="3" ry="5"/><ellipse cx="292" cy="382" rx="3" ry="5"/></g>
+<path d="M290 296 L262 280 L282 284 L276 266 L292 280 L306 264 L302 284 L322 278Z" fill="#2e9e5b"/>
+</g>
+</g>
+<!-- glass -->
+<g id="glass">
+<g clip-path="url(#glassClip)">
+<rect id="gLiq" x="520" y="326" width="120" height="74" fill="#f2687c" opacity=".8" style="transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.6s"/>
+<rect id="gAlc" x="520" y="272" width="120" height="54" fill="#d9efff" opacity=".85" style="transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.6s"/>
+<g id="strands" opacity="0" style="transition:opacity 2s,transform 1.6s;transform-box:fill-box;transform-origin:center"></g>
+</g>
+<path d="M520 250 L640 250 L631 400 L529 400Z" fill="rgba(255,255,255,.35)" stroke="#9fb7c4" stroke-width="4" stroke-linejoin="round"/>
+<text x="580" y="428" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="16" fill="#5b3420">stiklinė</text>
+</g>
+<!-- stick -->
+<g id="stick" opacity="0" style="transition:opacity .5s,transform 1.4s">
+<rect x="574" y="170" width="10" height="190" rx="5" fill="#c58b4f"/>
+<g id="glob" opacity="0" style="transition:opacity 1.5s"><path d="M572 300 q-14 10 0 22 q-16 10 2 22 q14 6 14 -10 q16 -12 -2 -22 q14 -14 -14 -12z" fill="#fff" stroke="#e8eef5" stroke-width="2"/><path d="M566 312 q12 6 26 -2 M564 332 q14 4 26 -4" stroke="#d8e2ec" stroke-width="2" fill="none"/></g>
+</g>
+<!-- tools -->
+<g id="soap" class="tool" style="transform-box:fill-box;transform-origin:center;transition:transform 1s">
+<rect x="462" y="118" width="44" height="82" rx="10" fill="#4cc9f0"/><rect x="476" y="100" width="16" height="20" fill="#2a9bc0"/><rect x="476" y="96" width="30" height="8" rx="3" fill="#2a9bc0"/>
+<text x="484" y="166" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#fff">muilas</text>
+</g>
+<g id="salt" class="tool" style="transform-box:fill-box;transform-origin:center;transition:transform 1s">
+<path d="M540 200 L544 132 Q562 120 580 132 L584 200Z" fill="#fff" stroke="#c6d2da" stroke-width="3"/><ellipse cx="562" cy="132" rx="18" ry="6" fill="#c6d2da"/>
+<g fill="#7d8b94"><circle cx="556" cy="131" r="1.8"/><circle cx="562" cy="133" r="1.8"/><circle cx="568" cy="131" r="1.8"/></g>
+<text x="562" y="174" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#55656e">druska</text>
+</g>
+<g id="funnel" class="tool" style="transform-box:fill-box;transform-origin:center;transition:transform 1s">
+<path d="M606 140 L670 140 L646 178 L646 198 L630 198 L630 178Z" fill="#ffe08a" stroke="#d9a520" stroke-width="3" stroke-linejoin="round"/>
+<path d="M612 146 L664 146 L644 172 L632 172Z" fill="#fff" opacity=".8"/>
+<text x="638" y="132" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#8a6a10">filtras</text>
+</g>
+<g id="alco" class="tool" style="transform-box:fill-box;transform-origin:center;transition:transform 1s">
+<rect x="704" y="110" width="50" height="90" rx="10" fill="#b8e0ff" stroke="#6aaad8" stroke-width="3"/><rect x="718" y="88" width="22" height="24" rx="4" fill="#6aaad8"/>
+<text x="729" y="150" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#1d5a8a">šaltas</text><text x="729" y="164" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#1d5a8a">spiritas</text>
+<text x="729" y="186" text-anchor="middle" font-size="16" fill="#1d5a8a">❄</text>
+</g>
+<path id="stream" d="M388 300 C460 300 500 180 638 200" stroke="#f2687c" stroke-width="8" fill="none" stroke-linecap="round" opacity="0" stroke-dasharray="420" stroke-dashoffset="420"/>
+<g id="fx"></g>
+</svg>
+<canvas id="helix" aria-hidden="true"></canvas>
+</div>
+
+<div class="side">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="card" aria-live="polite">
+<h2 id="st">Braškė</h2>
+<p class="say p" id="sp"></p>
+<p class="say g" id="sg1"></p>
+<p class="why g" id="sg"></p>
+<div class="inlab g"><b>Laboratorijoje:</b> <span id="sl"></span></div>
+</div>
+<div class="meter" id="meter" hidden><div></div></div>
+<div class="go"><button class="big" id="act">Pradėti</button><button class="ghost" id="again">Iš naujo</button></div>
+<div class="scoper">
+<svg id="scope" viewBox="0 0 200 200" aria-label="Vaizdas pro mikroskopą"><g id="cellG"></g></svg>
+<p><b>Pro mikroskopą:</b><br><span id="scopeTxt">Braškės ląstelė su branduoliu. DNR – violetiniai siūleliai.</span></p>
+</div>
+</div>
+</div>
+
+<style>
+.home{max-width:1240px;margin:34px auto 40px;padding:0 clamp(16px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}}
+.home h2{font-size:32px;color:var(--leaf)}
+.home ol,.home ul{padding-left:22px;margin:10px 0 0}
+.home li{margin:4px 0}
+.warn{background:light-dark(#fff6d6,#3a3010);border-radius:14px;padding:12px 16px;margin-top:12px}
+</style>
+<section class="home">
+<div class="card">
+<h2>Išbandyk namie!</h2>
+<ul>
+<li>2–3 braškės (tinka ir šaldytos, atšildytos)</li>
+<li>Užspaudžiamas maišelis</li>
+<li>100 ml šilto vandens, 2 arbatiniai šaukšteliai indų ploviklio, ¼ arbatinio šaukštelio druskos</li>
+<li>Kavos filtras arba marlė ir stiklinė</li>
+<li>Spiritas, kelias valandas laikytas šaldiklyje</li>
+<li>Medinis pagaliukas</li>
+</ul>
+<p class="warn"><b>Saugiai:</b> darykite kartu su suaugusiuoju. Spiritas – ne gėrimas, laikykite jį toliau nuo ugnies.</p>
+</div>
+<div class="card">
+<h2>Kodėl būtent braškė?</h2>
+<p class="p">Braškėse DNR yra labai daug, o pačios braškės minkštos, todėl jas lengva sutrinti. Tinka ir bananas ar kivis – išbandyk!</p>
+<p class="g">Sodo braškė yra aštuonploidė (8n): kiekviena chromosoma joje yra aštuoniais egzemplioriais. Be to, prinokusių vaisių ląstelių sienelės minkštos, nes jas jau suardė fermentai (pektinazės). Todėl DNR išsiskiria lengvai ir jos gaunama daug.</p>
+<p class="g">Bakterijų DNR išgauname panašiai, tik jas pirma užauginame, susukame centrifugoje, o storą sienelę ardome fermentu lizocimu.</p>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const steps=[
+{t:'Braškė',k:'start',act:'Dėk braškę į maišelį',p:'Štai braškė. Joje paslėpta DNR – gyvybės receptų knyga!',g1:'Kiekvienoje braškės ląstelėje yra DNR.',g:'DNR saugoma ląstelės branduolyje. Mūsų tikslas – išlaisvinti ją iš ląstelių ir atskirti nuo visų kitų medžiagų.',l:'paimame mėginį – bakterijų kultūrą, kraujo lašą ar audinio gabalėlį.',c:'cell',ct:'Braškės ląstelė su branduoliu. DNR – violetiniai siūleliai.'},
+{t:'Sutrink!',k:'mash',act:'Trink!',p:'Sutrink braškę į košę! Spausk mygtuką arba braškę daug kartų.',g1:'Mechaninis ardymas.',g:'Trynimas suardo audinį ir atskiria ląsteles viena nuo kitos, kad ploviklis vėliau pasiektų kiekvieną ląstelę.',l:'audinį sumalame, o bakterijas ardome stiklo rutuliukais arba ultragarsu.',c:'cell',ct:'Ląstelės dar sveikos – DNR viduje.'},
+{t:'Muilas',k:'soap',act:'Pilti muilą',p:'Įpilk muilo. Muilas sprogdina ląstelių „burbulus“!',g1:'Membranų ardymas (lizė).',g:'Ląstelės ir branduolio membranos sudarytos iš riebalų (lipidų). Ploviklis jas ištirpdo – lygiai taip pat, kaip nuplauna riebalus nuo lėkštės – ir DNR išsilieja.',l:'lizės buferis su detergentu, o fermentas proteinazė K suskaido baltymus.',c:'burst',ct:'Pokšt! Membrana suardyta, DNR išsiliejo.'},
+{t:'Druska',k:'salt',act:'Berti druską',p:'Įberk žiupsnelį druskos. Ji padeda DNR siūlams susiburti draugėn.',g1:'Krūvio neutralizavimas.',g:'DNR turi neigiamą krūvį, todėl grandinės stumia viena kitą. Natrio jonai (Na⁺) uždengia tą krūvį, ir DNR molekulės gali susiburti.',l:'druskos padeda DNR prisikabinti prie silicio membranos specialioje kolonėlėje.',c:'clump',ct:'Natrio jonai (geltoni taškeliai) apgaubia DNR.'},
+{t:'Perkošk',k:'filter',act:'Košti',p:'Perkošk košę per filtrą. Rausvame skystyje plaukioja DNR.',g1:'Nuolaužų pašalinimas.',g:'Filtras sulaiko ląstelių sieneles, sėklytes ir kitas nuolaužas. DNR lieka ištirpusi skystyje.',l:'centrifuga sukasi tūkstančius kartų per minutę ir nuolaužas nusodina į mėgintuvėlio dugną.',c:'clump',ct:'Liko tik skystis su ištirpusia DNR.'},
+{t:'Šaltas spiritas',k:'alco',act:'Pilti spiritą',p:'Atsargiai užpilk labai šalto spirito… ir stebėk, kas vyksta!',g1:'DNR nusodinimas (precipitacija).',g:'DNR netirpsta spirite. Lengvesnis spiritas sudaro sluoksnį viršuje, ir būtent ten, kur skysčiai susitinka, DNR iškrenta baltais drumstais siūlais.',l:'DNR plaunama etanoliu, o paskui vėl ištirpinama vandenyje ar buferyje.',c:'precip',ct:'DNR molekulės susipina į siūlus.'},
+{t:'Susuk!',k:'wind',act:'Sukti pagaliuką',p:'Pagaliuku susuk baltus siūlus. Tai tikra DNR – tu ją matai!',g1:'Matomas DNR gniužulas.',g:'Viena DNR molekulė per plona, kad ją pamatytume net šviesiniu mikroskopu. Bet milijonai susipynusių molekulių sudaro baltą gniužulą, kurį matome plika akimi.',l:'DNR kiekį ir grynumą išmatuojame spektrofotometru, o tada ją galime sekvenuoti – perskaityti jos raides.',c:'precip',ct:'Milijonai DNR molekulių kartu.'},
+{t:'Priartinkime!',k:'zoom',act:'Priartinti',p:'DNR – susuktos kopėčios. Jų pakopos – raidės A, T, G ir C. Iš jų sudėtas gyvybės receptas!',g1:'Dviguba spiralė.',g:'A visada jungiasi su T, o G – su C. Raidžių seka ir yra genetinė informacija. Žmogaus genome jų apie 3 milijardus, o bakterijos E. coli – apie 4,6 milijono.',l:'sekvenatorius perskaito milijonus DNR fragmentų vienu metu, o kompiuteris juos sudeda į visą genomą.',c:'precip',ct:'Kiekvienas siūlas – susukta dviguba spiralė.'}
+];
+let i=0,taps=0,busy=false;
+const need=10;
+const act=$('#act'),meter=$('#meter');
+
+// microscope
+function cellDraw(state){
+  const g=$('#cellG');let s='';
+  const dna=(cx,cy,spread,n,col)=>{let o='';for(let k=0;k<n;k++){const x=cx+(Math.sin(k*2.3)*spread),y=cy+(Math.cos(k*1.7)*spread);o+=`<path d="M${x-14} ${y} q7 -10 14 0 t14 0" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round"/>`}return o};
+  if(state==='cell'){s=`<rect x="25" y="35" width="150" height="130" rx="22" fill="#c9f0c0" stroke="#2e9e5b" stroke-width="7"/><rect x="34" y="44" width="132" height="112" rx="16" fill="none" stroke="#7fcf8a" stroke-width="3"/><circle cx="100" cy="100" r="34" fill="#efe1ff" stroke="#8b5cf6" stroke-width="3"/>${dna(100,100,12,5,'#7c3aed')}`}
+  if(state==='burst'){s=`<path d="M25 70 L25 57 Q25 35 47 35 L80 35 M120 35 L153 35 Q175 35 175 57 L175 90 M175 120 L175 143 Q175 165 153 165 L110 165 M70 165 L47 165 Q25 165 25 143 L25 110" stroke="#2e9e5b" stroke-width="7" fill="none" stroke-linecap="round"/>${[[50,60],[150,70],[60,150],[140,140],[100,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#bfe9ff" stroke="#4cc9f0" stroke-width="2"/>`).join('')}${dna(100,100,50,9,'#7c3aed')}`}
+  if(state==='clump'){s=`${dna(100,100,26,10,'#7c3aed')}${Array.from({length:26},(_,k)=>`<circle cx="${100+Math.sin(k*1.9)*(30+k%4*8)}" cy="${100+Math.cos(k*1.3)*(30+k%5*7)}" r="3.5" fill="#f4b400"/>`).join('')}`}
+  if(state==='precip'){s=Array.from({length:7},(_,k)=>`<path d="M${30+k*4} ${60+k*14} C70 ${40+k*16},120 ${90+k*8},172 ${56+k*15}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${30+k*4} ${60+k*14} C70 ${40+k*16},120 ${90+k*8},172 ${56+k*15}" stroke="#b9a3f0" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>`).join('');g.parentNode.style.background='#26324a'}
+  else g.parentNode.style.background='#fbfff5';
+  g.innerHTML=s;
+}
+function show(){
+  const s=steps[i];
+  $('#st').textContent=s.t;$('#sp').textContent=s.p;$('#sg1').textContent=s.g1;$('#sg').textContent=s.g;$('#sl').textContent=s.l;$('#scopeTxt').textContent=s.ct;
+  act.textContent=s.act;act.disabled=false;
+  meter.hidden=s.k!=='mash';
+  $('#dots').innerHTML=steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+  cellDraw(s.c);
+  document.querySelectorAll('.tool,#berry').forEach(e=>e.classList.remove('glow'));
+  const tgt={start:'#berry',mash:'#berry',soap:'#soap',salt:'#salt',filter:'#funnel',alco:'#alco'}[s.k];
+  if(tgt)$(tgt).classList.add('glow');
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function drops(x,y0,y1,n,col,r=5,spread=20){
+  const fx=$('#fx');
+  for(let k=0;k<n;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x+(Math.random()-.5)*spread);c.setAttribute('cy',y0);c.setAttribute('r',r*(.6+Math.random()*.6));c.setAttribute('fill',col);fx.appendChild(c);
+    const a=c.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${y1-y0}px)`,opacity:.2}],{duration:700+Math.random()*300,delay:k*60,easing:'ease-in',fill:'forwards'});a.onfinish=()=>c.remove();}
+}
+function splat(){
+  const fx=$('#fx');
+  for(let k=0;k<6;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',290);c.setAttribute('cy',350);c.setAttribute('r',4+Math.random()*5);c.setAttribute('fill',Math.random()<.3?'#ffd86b':'#e8364e');fx.appendChild(c);
+    const dx=(Math.random()-.5)*200,dy=-40-Math.random()*90;const a=c.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:500,easing:'ease-out'});a.onfinish=()=>c.remove();}
+}
+const tf=(sel,v)=>{$(sel).style.transform=v};
+async function doAct(){
+  if(busy)return;const k=steps[i].k;
+  if(k==='mash'){
+    taps++;const b=$('#berry');b.style.transform=`scale(${1-taps*.07},${1-taps*.085})`;b.style.opacity=1-taps/need*.9;$('#mush').setAttribute('opacity',Math.min(1,taps/need));
+    $('#bag').classList.remove('shake');void $('#bag').getBBox();$('#bag').classList.add('shake');splat();
+    meter.firstElementChild.style.width=(taps/need*100)+'%';
+    if(taps<need)return;
+    b.style.opacity=0;busy=true;await wait(500);busy=false;return next();
+  }
+  busy=true;act.disabled=true;
+  if(k==='start'){tf('#berryWrap','translate(0,0)');await wait(1000)}
+  if(k==='soap'){tf('#soap','translate(-200px,-40px) rotate(-120deg)');await wait(1000);drops(300,110,330,18,'#4cc9f0',5,40);$('#bagLiq').style.transform='scaleY(.85)';
+    const bb=$('#bubbles');bb.innerHTML=Array.from({length:14},(_,k)=>`<circle cx="${130+Math.random()*240}" cy="${290+Math.random()*30}" r="${5+Math.random()*9}" fill="rgba(255,255,255,.6)" stroke="#bfe9ff" stroke-width="2"/>`).join('');bb.setAttribute('opacity',1);
+    await wait(1400);tf('#soap','none');await wait(800)}
+  if(k==='salt'){tf('#salt','translate(-310px,-30px)');await wait(1000);
+    for(let r=0;r<4;r++){tf('#salt',`translate(-310px,-${30+(r%2?14:0)}px) rotate(${r%2?-15:15}deg)`);drops(252,130,320,8,'#ffffff',3,30);await wait(250)}
+    tf('#salt','none');await wait(900)}
+  if(k==='filter'){tf('#funnel','translate(-58px,62px)');await wait(1000);const st=$('#stream');st.setAttribute('opacity',1);st.animate([{strokeDashoffset:420},{strokeDashoffset:0}],{duration:700,fill:'forwards'});
+    $('#bagLiq').style.transform='scaleY(.12)';$('#mush').setAttribute('opacity',.8);$('#bubbles').setAttribute('opacity',0);await wait(500);$('#gLiq').style.transform='scaleY(1)';await wait(1300);st.setAttribute('opacity',0);tf('#funnel','none');await wait(800)}
+  if(k==='alco'){tf('#alco','translate(-110px,0px) rotate(-105deg)');await wait(1000);drops(598,150,272,10,'#b8e0ff',4,10);$('#gAlc').style.transform='scaleY(1)';await wait(1500);tf('#alco','none');
+    const sg=$('#strands');sg.innerHTML=Array.from({length:9},(_,k)=>{const x=530+k*11,y=318-Math.random()*36;return `<path d="M${x} ${y+10} q6 -10 2 -20 q-5 -10 3 -18" stroke="#fff" stroke-width="${2+Math.random()*2.5}" fill="none" stroke-linecap="round" opacity=".95"><animateTransform attributeName="transform" type="translate" values="0 6;0 -3;0 6" dur="${3+Math.random()*2}s" repeatCount="indefinite"/></path>`}).join('')+'<ellipse cx="580" cy="322" rx="56" ry="5" fill="#fff" opacity=".7"/>';
+    sg.setAttribute('opacity',1);sg.style.opacity=1;await wait(2000)}
+  if(k==='wind'){const s=$('#stick');s.setAttribute('opacity',1);await wait(500);
+    for(let r=0;r<4;r++){s.style.transform=`rotate(${r%2?6:-6}deg)`;await wait(300)}
+    s.style.transform='none';const sg=$('#strands');sg.style.transform='scale(.2,.5)';sg.style.opacity=0;$('#glob').setAttribute('opacity',1);await wait(1500);s.style.transform='translate(0,-110px)';await wait(1400)}
+  if(k==='zoom'){helixOn();act.textContent='Dar kartą!';busy=false;act.disabled=false;i++;return}
+  busy=false;next();
+}
+function next(){if(i<steps.length-1){i++;taps=0;show()}}
+act.onclick=()=>{if(i>=steps.length)return reset();doAct()};
+$('#berry').addEventListener('click',()=>{const k=steps[i]&&steps[i].k;if(k==='start'||k==='mash')doAct()});
+[['#soap','soap'],['#salt','salt'],['#funnel','filter'],['#alco','alco']].forEach(([s,k])=>$(s).addEventListener('click',()=>{if(steps[i]&&steps[i].k===k)doAct()}));
+$('#again').onclick=reset;
+function reset(){
+  i=0;taps=0;busy=false;helixOff();
+  tf('#berryWrap','translate(0,-215px)');const b=$('#berry');b.style.transform='none';b.style.opacity=1;
+  $('#mush').setAttribute('opacity',0);$('#bagLiq').style.transform='scaleY(0)';$('#bubbles').setAttribute('opacity',0);
+  $('#gLiq').style.transform='scaleY(0)';$('#gAlc').style.transform='scaleY(0)';const sg=$('#strands');sg.style.transform='none';sg.style.opacity=0;sg.innerHTML='';
+  const s=$('#stick');s.setAttribute('opacity',0);s.style.transform='none';$('#glob').setAttribute('opacity',0);
+  meter.firstElementChild.style.width='0';show();
+}
+// helix
+const cv=$('#helix'),cx=cv.getContext('2d');let raf=0,t0=0;
+const seq='ATGCGTACCTGAGCTTAGCAATGCCGTA';
+const pair={A:'T',T:'A',G:'C',C:'G'},col={A:'#ff9f1c',T:'#2ec4b6',G:'#7bd389',C:'#ffd23f'};
+function helixOn(){cv.classList.add('on');t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+function helixOff(){cv.classList.remove('on');cancelAnimationFrame(raf)}
+function draw(now){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+  const W=r.width,H=r.height,t=(now-t0)/1000,z=Math.min(1,t/2.2),amp=H*.22*z,mid=H/2,n=seq.length,step=W/(n+1),showL=document.body.dataset.m==='g'||z>=1;
+  cx.clearRect(0,0,W,H);
+  for(let k=0;k<n;k++){
+    const x=step*(k+1),ph=k*.55+t*1.2,y1=mid+Math.sin(ph)*amp,y2=mid-Math.sin(ph)*amp,front=Math.cos(ph)>0;
+    const b=seq[k],p=pair[b];
+    cx.lineWidth=Math.max(3,step*.32);cx.lineCap='round';
+    cx.strokeStyle=col[b];cx.beginPath();cx.moveTo(x,y1);cx.lineTo(x,mid);cx.stroke();
+    cx.strokeStyle=col[p];cx.beginPath();cx.moveTo(x,mid);cx.lineTo(x,y2);cx.stroke();
+    if(showL&&z>.9&&Math.abs(y1-y2)>40){cx.fillStyle='#fff';cx.font=`800 ${Math.max(12,step*.45)}px Nunito,sans-serif`;cx.textAlign='center';cx.fillText(b,x,(y1+mid)/2+5);cx.fillText(p,x,(y2+mid)/2+5)}
+  }
+  for(const s of [1,-1]){cx.beginPath();for(let x=0;x<=W;x+=4){const ph=(x/step-1)*.55+t*1.2;const y=mid+s*Math.sin(ph)*amp;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle=s>0?'#e0d4ff':'#ff8fab';cx.lineWidth=6;cx.stroke()}
+  cx.fillStyle='#fff';cx.font=`800 ${Math.max(18,W*.035)}px "Baloo 2",sans-serif`;cx.textAlign='center';cx.fillText('A–T   G–C',W/2,H*.12);
+  raf=requestAnimationFrame(draw);
+}
+// mode
+function setMode(m){document.body.dataset.m=m;document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('mokslas-mode',m)}catch(e){}}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+let m='p';try{m=localStorage.getItem('mokslas-mode')||'p'}catch(e){}
+setMode(m);show();
+}
+</script>
+</body>
+</html>

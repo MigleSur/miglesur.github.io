@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bakterijų detektyvai</title>
+<meta name="claude:search" content="Interaktyvus žaidimas lietuvių kalba apie atsparumą antibiotikams: paimk mėginį, ištepk Petri lėkštelėje, padėk antibiotikų diskelius, inkubuok ir pažiūrėk, kuris vaistas sustabdo bakterijas. Gimnazistams – evoliucijos simuliacija su mutacijomis ir plazmidžių mainais bei atsparios bakterijos geno sekvenavimas. Primena virtualią mikrobiologijos laboratoriją.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf6f4,#0d2220);--ink:light-dark(#10302c,#dff5f1);--soft:light-dark(#4a6b66,#9cc5be);--teal:#0f766e;--mag:#e11d48;--blue:#2563eb;--agar:#f3d58a;--card:light-dark(#fff,#143330);--line:light-dark(#cde7e2,#24504b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+body[data-m=p] .g,body[data-m=g] .p{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-m="p">
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px clamp(16px,3vw,32px);background:var(--teal);color:#fff}
+.top a{color:#fff;font-weight:800;text-decoration:none;padding:10px 0}
+.mode{display:flex;background:rgba(0,0,0,.2);border-radius:999px;padding:4px}
+.mode button{border:0;background:none;color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;min-height:40px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,3vw,32px)}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 6px 18px rgba(10,60,55,.08)}
+.big{border:0;background:var(--teal);color:#fff;font-weight:800;font-size:20px;padding:12px 24px;border-radius:999px;min-height:52px;box-shadow:0 5px 0 #0a4f49}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #0a4f49}
+.big:disabled{opacity:.45;cursor:default}
+.ghost{border:2px solid var(--teal);background:none;color:var(--teal);font-weight:800;padding:10px 18px;border-radius:999px;min-height:48px}
+:root[data-theme=dark] .ghost,:root:not([data-theme=light]) .ghost{color:light-dark(var(--teal),#5eead4);border-color:light-dark(var(--teal),#5eead4)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header class="top"><a href="index.html">← Į pradžią</a><div class="mode" role="group" aria-label="Kam rodome"><button data-m="p">Pradinukams</button><button data-m="g">Gimnazistams</button></div></header>
+
+<style>
+.hero{padding:22px 0 6px}
+.hero h1{font-size:clamp(34px,6vw,54px);color:var(--teal)}
+:root:not([data-theme=light]) .hero h1{color:light-dark(var(--teal),#5eead4)}
+.hero p{margin:6px 0 0;color:var(--soft);font-size:18px;max-width:62ch}
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:14px}
+@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr)}}
+.dishbox{background:#16302d;border-radius:24px;padding:16px;position:relative}
+#dish{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair}
+.clock{position:absolute;top:14px;left:18px;color:#fff;font-weight:800;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px}
+.steps{display:flex;flex-direction:column;gap:14px}
+.steps h2{font-size:28px;color:var(--teal)}
+:root:not([data-theme=light]) .steps h2{color:light-dark(var(--teal),#5eead4)}
+.say{font-size:20px;font-weight:700;margin:8px 0 0}
+.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mag);color:#fff;font-weight:800;margin-right:6px}
+.patient{display:flex;gap:14px;align-items:center}
+.patient svg{width:120px;flex:none;cursor:pointer}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.legend button{display:flex;gap:8px;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 10px;min-height:48px;text-align:left;font-weight:700}
+.legend i{width:22px;height:22px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 0 0 1px #0003}
+.legend small{display:block;font-weight:400;color:var(--soft)}
+.fb{font-weight:800;font-size:19px;margin:10px 0 0;min-height:1.5em}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+</style>
+<section class="wrap">
+<div class="hero">
+<h1>Bakterijų detektyvai</h1>
+<p class="p">Pacientas susirgo. Kaltos bakterijos! Išsiaiškinkime, kuris vaistas jas nugalės.</p>
+<p class="g">Kaip gydytojas žino, kurį antibiotiką skirti? Mikrobiologai tai patikrina lėkštelėje – diskų difuzijos metodu. Išbandyk pats.</p>
+</div>
+<div class="game">
+<div class="dishbox"><canvas id="dish" width="640" height="640" aria-label="Petri lėkštelė"></canvas><div class="clock" id="clock" hidden>0 val.</div></div>
+<div class="steps">
+<div class="card" aria-live="polite">
+<h2><span class="n" id="sn">1</span><span id="stt">Paimk mėginį</span></h2>
+<p class="say" id="say"></p>
+<p class="g" id="sayg"></p>
+<div class="patient" id="pat">
+<svg viewBox="0 0 120 130" id="kid" aria-label="Pacientas"><circle cx="60" cy="52" r="38" fill="#ffd6b0"/><path d="M24 40 Q30 8 60 12 Q92 10 96 42 Q80 26 60 28 Q40 26 24 40Z" fill="#6b3e26"/><circle cx="46" cy="52" r="4" fill="#333"/><circle cx="74" cy="52" r="4" fill="#333"/><path d="M48 74 Q60 66 72 74" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="38" cy="64" r="6" fill="#ff9aa2" opacity=".7"/><circle cx="82" cy="64" r="6" fill="#ff9aa2" opacity=".7"/><rect x="70" y="66" width="34" height="6" rx="3" fill="#e5e7eb" transform="rotate(20 70 66)"/><circle cx="72" cy="68" r="4" fill="#e11d48"/><path d="M30 92 Q60 84 90 92 L96 130 L24 130Z" fill="#60a5fa"/><g id="swab" style="transition:transform .8s"><rect x="96" y="20" width="4" height="60" fill="#d6c3a5" transform="rotate(25 98 50)"/><ellipse cx="112" cy="22" rx="6" ry="9" fill="#fff" stroke="#ccc" transform="rotate(25 98 50)"/></g></svg>
+<p><b class="p">Paspausk ant paciento, kad paimtum mėginį.</b><b class="g">Paspausk ant paciento – paimsime mėginį iš infekuotos žaizdos.</b></p>
+</div>
+<div class="legend" id="legend" hidden></div>
+<p class="fb" id="fb"></p>
+</div>
+<div class="row"><button class="big" id="act">Paimti mėginį</button><button class="ghost" id="again">Iš naujo</button></div>
+<p class="note">Bakterija ir rezultatai išgalvoti, kad būtų aiškiau – bet būtent taip atrodo tikros lėkštelės laboratorijoje.</p>
+</div>
+</div>
+</section>
+
+<style>
+.evo{margin-top:40px}
+.evo h2{font-size:clamp(28px,4.5vw,42px);color:var(--mag)}
+.evogrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;margin-top:14px}
+@media(max-width:860px){.evogrid{grid-template-columns:minmax(0,1fr)}}
+#sim{display:block;width:100%;height:auto;border-radius:20px;background:var(--agar);image-rendering:pixelated}
+.ctrl{display:flex;flex-direction:column;gap:14px}
+.ctrl label{font-weight:700;display:block}
+.ctrl input[type=range]{width:100%;height:32px;accent-color:var(--mag)}
+.tog{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.tog input{width:24px;height:24px;accent-color:var(--mag)}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-weight:800}
+.stat span{font-size:28px;font-family:"Baloo 2",sans-serif}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+#chart{width:100%;height:130px;display:block}
+.abBtn[aria-pressed=true]{background:var(--mag);box-shadow:0 5px 0 #9f1239}
+</style>
+<section class="wrap evo">
+<h2 class="p">Kaip bakterijos tampa atsparios?</h2>
+<h2 class="g">Evoliucija tiesiogiai: atrankos simuliacija</h2>
+<p class="p" style="font-size:18px;max-width:62ch">Mėlynos bakterijos bijo vaisto. Raudonos – ne. Kartais dalydamasi bakterija netyčia pasikeičia ir tampa raudona. Pridėk vaisto ir pažiūrėk, kas laimės!</p>
+<p class="g" style="font-size:18px;max-width:66ch">Kiekvienas langelis – bakterija. Dalydamasi ji kartais įgyja atsitiktinę mutaciją, suteikiančią atsparumą. Be antibiotiko atsparumas kainuoja – tokios bakterijos dalijasi šiek tiek lėčiau. Antibiotikas pakeičia taisykles: jis atrenka atspariąsias.</p>
+<div class="evogrid">
+<canvas id="sim" width="480" height="300" aria-label="Bakterijų populiacijos simuliacija"></canvas>
+<div class="ctrl card">
+<div class="stat"><div><i class="sw" style="background:var(--blue)"></i>jautrios<br><span id="nS">0</span></div><div><i class="sw" style="background:var(--mag)"></i>atsparios<br><span id="nR">0</span></div><div class="g">kartos<br><span id="gen">0</span></div></div>
+<div class="row"><button class="big abBtn" id="ab" aria-pressed="false">Pridėti antibiotiką</button><button class="ghost" id="play">Pauzė</button><button class="ghost" id="simReset">Iš naujo</button></div>
+<div class="g"><label for="mu">Mutacijų dažnis: <span id="muV"></span></label><input type="range" id="mu" min="0" max="4" step="1" value="2"></div>
+<label class="tog g"><input type="checkbox" id="plas"> Plazmidžių mainai (horizontali genų pernaša)</label>
+<canvas id="chart" class="g" aria-label="Atsparių bakterijų dalis laike"></canvas>
+<p class="note g">Linija – atsparių bakterijų dalis (%) per laiką. Pabandyk: įjunk antibiotiką, išjunk, vėl įjunk.</p>
+</div>
+</div>
+</section>
+
+<style>
+.seq{margin-top:40px}
+.seq h2{font-size:clamp(28px,4.5vw,42px);color:var(--teal)}
+:root:not([data-theme=light]) .seq h2{color:light-dark(var(--teal),#5eead4)}
+.dna{font:700 clamp(14px,2.2vw,20px)/1.6 ui-monospace,Menlo,Consolas,monospace;background:#0f1f1d;color:#cfe;padding:16px;border-radius:16px;overflow-x:auto;white-space:nowrap}
+.dna b{display:inline-block;min-width:1ch}
+.dna .mut{background:var(--mag);color:#fff;border-radius:4px}
+.dna .lbl{color:#7fb;font-family:Nunito,sans-serif;font-weight:800;display:inline-block;width:9.5em}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{font-size:22px;margin-bottom:6px}
+.fact{font-size:clamp(30px,5vw,44px);font-family:"Baloo 2",sans-serif;color:var(--mag);line-height:1}
+</style>
+<section class="wrap seq g">
+<h2>Perskaitykime išgyvenusios bakterijos DNR</h2>
+<p style="font-size:18px;max-width:66ch">Lėkštelėje viena kolonija išgyveno ciprofloksacino zonoje. Kodėl? Sekvenuojame jos genomą ir lyginame su jautria bakterija. Skirtumas – viena raidė <i>gyrA</i> gene.</p>
+<div class="row" style="margin:12px 0"><button class="big" id="seqBtn">Sekvenuoti</button></div>
+<div class="dna" id="dna" aria-live="polite"></div>
+<p class="note">Iliustracinė, sutrumpinta <i>gyrA</i> geno atkarpa. Mutacija Ser83→Leu tikrai yra viena dažniausių priežasčių, kodėl <i>E. coli</i> tampa atspari fluorochinolonams.</p>
+</section>
+
+<style>
+.tips{margin:40px auto 48px}
+.tips h2{font-size:clamp(28px,4.5vw,42px);color:var(--teal);margin-bottom:12px}
+:root:not([data-theme=light]) .tips h2{color:light-dark(var(--teal),#5eead4)}
+</style>
+<section class="wrap tips">
+<h2>Ką verta žinoti</h2>
+<div class="cols">
+<div class="card"><div class="fact">20 min.</div><h3>Greiti dalintojai</h3><p class="p">Geromis sąlygomis bakterija dalijasi į dvi kas 20 minučių. Iš vienos per 12 valandų teoriškai galėtų atsirasti daugiau nei 60 milijardų!</p><p class="g">Tiek trunka <i>E. coli</i> karta idealiomis sąlygomis. 12 valandų = 36 kartos, o 2³⁶ ≈ 69 milijardai. Kuo daugiau dalijimųsi, tuo daugiau galimybių atsirasti atsitiktinei atsparumo mutacijai.</p></div>
+<div class="card"><div class="fact">0</div><h3>Antibiotikai ir virusai</h3><p class="p">Antibiotikai neveikia virusų, todėl slogos ar gripo jie neišgydo. Gerk juos tik tada, kai paskiria gydytojas.</p><p class="g">Antibiotikų taikiniai – bakterijų sienelė, ribosomos, DNR girazė – virusuose jų nėra. Be reikalo vartojami antibiotikai tik atrenka atsparias bakterijas mūsų organizme.</p></div>
+<div class="card"><div class="fact">Genomika</div><h3>Kodėl tai šaunu?</h3><p class="p">Mokslininkai gali perskaityti bakterijos DNR ir per kelias valandas sužinoti, kuris vaistas jai nepadės.</p><p class="g">Sekvenuodami bakterijų genomus randame atsparumo genus ir mutacijas, sekame, kaip atsparios padermės plinta ligoninėse, ir ieškome naujų antibiotikų.</p></div>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- Petri game ---------- */
+const cv=$('#dish'),c=cv.getContext('2d'),W=640,C=320,R=290,MM=R*2/90; // 90 mm dish
+const drugs=[
+ {k:'A',col:'#ef4444',name:'Ampicilinas',zone:0},
+ {k:'B',col:'#3b82f6',name:'Ciprofloksacinas',zone:31},
+ {k:'C',col:'#f59e0b',name:'Tetraciklinas',zone:12},
+ {k:'D',col:'#22c55e',name:'Gentamicinas',zone:22}];
+const S=[
+ {t:'Paimk mėginį',p:'Bakterijos per mažos, kad jas pamatytume. Paimkime jų su vatos lazdele!',g:'Mėginys iš infekuotos žaizdos. Jame – nežinoma bakterija.',a:'Paimti mėginį'},
+ {t:'Ištepk lėkštelėje',p:'Pirštu ar pele brauk per geltoną želė – ištepk visą lėkštelę!',g:'Agaro lėkštelę užtepame tolygiai, kad bakterijos augtų ištisiniu „kilimu“. Brauk per lėkštelę.',a:'Ištepti už mane'},
+ {t:'Padėk vaistų diskelius',p:'Paliesk lėkštelę 4 kartus – padėsi 4 skirtingus vaistus.',g:'Kiekvienas popierinis diskelis prisotintas vis kito antibiotiko. Vaistas iš diskelio pasklinda į agarą.',a:'Padėti už mane'},
+ {t:'Į inkubatorių!',p:'Šiltai, kaip žmogaus kūne. Palauksime vieną naktį… greitai!',g:'37 °C, 18 valandų. Ten, kur antibiotikas veikia, bakterijos neauga – susidaro skaidri slopinimo zona.',a:'Auginti per naktį'},
+ {t:'Kuris vaistas laimėjo?',p:'Kur aplink diskelį skaidru – ten vaistas nugalėjo bakterijas. Kuris vaistas geriausias? Paspausk jį!',g:'Pamatuok zonų skersmenį. Didesnė zona rodo jautresnę bakteriją. Kurį antibiotiką rinktumeisi?',a:''}];
+let st=0,mask=new Uint8Array(64*64),cover=0,discs=[],cols=[],grown=0,anim=0,survivor=null,swabbed=false;
+const inDish=(x,y,r=R)=>(x-C)**2+(y-C)**2<r*r;
+function drawDish(){
+  c.clearRect(0,0,W,W);
+  c.fillStyle='#e8eef0';c.beginPath();c.arc(C,C,R+14,0,7);c.fill();
+  c.fillStyle='#f3d58a';c.beginPath();c.arc(C,C,R,0,7);c.fill();
+  c.save();c.beginPath();c.arc(C,C,R,0,7);c.clip();
+  // streak mask
+  if(st>=1&&grown===0){c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<64*64;i++)if(mask[i]){c.fillRect((i%64)*10,Math.floor(i/64)*10,10,10)}}
+  // colonies
+  if(grown>0){for(const k of cols){const g=Math.max(0,Math.min(1,(grown-k.d)/.35));if(g<=0)continue;c.fillStyle=k.r?'#ffffff':'#fbf3dc';c.globalAlpha=.95;c.beginPath();c.arc(k.x,k.y,k.s*g,0,7);c.fill()}c.globalAlpha=1}
+  if(survivor&&grown>=1){const s=survivor;c.fillStyle='#fff';c.beginPath();c.arc(s.x,s.y,9,0,7);c.fill();c.strokeStyle='#e11d48';c.lineWidth=4;c.beginPath();c.arc(s.x,s.y,20+4*Math.sin(performance.now()/200),0,7);c.stroke()}
+  c.restore();
+  for(const d of discs){c.fillStyle='#fff';c.beginPath();c.arc(d.x,d.y,20,0,7);c.fill();c.fillStyle=d.col;c.beginPath();c.arc(d.x,d.y,13,0,7);c.fill();c.fillStyle='#fff';c.font='800 16px Nunito,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(d.k,d.x,d.y+1);
+    if(st===4&&document.body.dataset.m==='g'){const lab=d.zone?d.zone+' mm':'0 mm';c.font='800 18px Nunito,sans-serif';const w=c.measureText(lab).width+14;c.fillStyle='rgba(15,31,29,.85)';c.fillRect(d.x-w/2,d.y+26,w,26);c.fillStyle='#fff';c.fillText(lab,d.x,d.y+40);
+      if(d.zone){c.setLineDash([6,6]);c.strokeStyle='#0f766e';c.lineWidth=2;c.beginPath();c.moveTo(d.x-d.zone/2*MM,d.y);c.lineTo(d.x+d.zone/2*MM,d.y);c.stroke();c.setLineDash([])}}}
+  if(st===0&&!swabbed){c.fillStyle='rgba(15,48,44,.55)';c.font='800 28px "Baloo 2",sans-serif';c.textAlign='center';c.fillText('Agaro lėkštelė',C,C-6);c.font='700 18px Nunito,sans-serif';c.fillText('maistas bakterijoms',C,C+22)}
+}
+function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*W]}
+let down=false;
+cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);handle(e,true)});
+cv.addEventListener('pointermove',e=>{if(down)handle(e,false)});
+cv.addEventListener('pointerup',()=>down=false);
+function handle(e,click){
+  const [x,y]=pos(e);
+  if(st===1&&inDish(x,y)){for(let dx=-3;dx<=3;dx++)for(let dy=-3;dy<=3;dy++){const gx=Math.floor(x/10)+dx,gy=Math.floor(y/10)+dy;if(gx<0||gy<0||gx>63||gy>63)continue;if(dx*dx+dy*dy>10)continue;if(!inDish(gx*10+5,gy*10+5))continue;const i=gy*64+gx;if(!mask[i]){mask[i]=1;cover++}}
+    drawDish();if(cover>1450)streakDone()}
+  if(st===2&&click&&inDish(x,y,R-40)){if(discs.some(d=>Math.hypot(d.x-x,d.y-y)<120)){fb('Per arti! Diskeliams reikia vietos.');return}addDisc(x,y)}
+  if(st===4&&click){const d=discs.find(d=>Math.hypot(d.x-x,d.y-y)<32);if(d)pick(d)}
+}
+function addDisc(x,y){const d=Object.assign({x,y},drugs[discs.length]);discs.push(d);fb('');drawDish();if(discs.length===4)setTimeout(()=>go(3),400)}
+function streakDone(){for(let i=0;i<64*64;i++){const x=(i%64)*10+5,y=Math.floor(i/64)*10+5;if(inDish(x,y))mask[i]=1}drawDish();fb('Puiku! Lėkštelė užtepta.');setTimeout(()=>go(2),700)}
+function fb(t){$('#fb').textContent=t}
+function go(n){st=n;const s=S[n];$('#sn').textContent=n+1;$('#stt').textContent=s.t;$('#say').textContent=s.p;$('#sayg').textContent=s.g;
+  $('#act').textContent=s.a;$('#act').hidden=!s.a;$('#act').disabled=false;$('#pat').hidden=n!==0;$('#legend').hidden=n<2;legend();drawDish()}
+function legend(){$('#legend').innerHTML=drugs.map(d=>`<button data-k="${d.k}" ${st<4?'tabindex="-1"':''}><i style="background:${d.col}"></i><span>Vaistas ${d.k}<small class="g">${d.name}</small></span></button>`).join('');
+  $('#legend').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(st===4)pick(discs.find(d=>d.k===b.dataset.k))})}
+function pick(d){
+  if(!d)return;
+  const p=document.body.dataset.m==='p';
+  if(d.k==='B'){fb(p?'Teisingai! Vaistas B turi didžiausią skaidrią zoną. Bet pažiūrėk atidžiai… viena kolonija vis tiek išgyveno!':'Teisingai: 31 mm – bakterija jautri ciprofloksacinui. Tačiau zonoje išaugo viena kolonija – atsparus mutantas. Sekvenuokime jį žemiau!');survivor=survivor||mkSurvivor(d);pulse()}
+  else if(d.zone===0)fb(p?'Oi! Aplink vaistą A bakterijos auga lyg niekur nieko. Šios bakterijos jo nebijo – jos atsparios.':'0 mm: bakterija atspari ampicilinui. Dažnai dėl plazmidėje esančio geno, kurio baltymas (beta laktamazė) suskaido vaistą.');
+  else if(d.zone<15)fb(p?'Vaistas C šiek tiek padeda, bet zona maža. Ieškok didesnės!':'12 mm – maža zona. Šiame pavyzdyje laikytume bakteriją atsparia tetraciklinui.');
+  else fb(p?'Vaistas D veikia gerai! Bet ar yra dar geresnis?':'22 mm – bakterija jautri gentamicinui. Geras pasirinkimas, bet palygink su kitais.');
+}
+function mkSurvivor(d){const a=Math.random()*6.28,r=d.zone/2*MM*.6;return {x:d.x+Math.cos(a)*r,y:d.y+Math.sin(a)*r}}
+function pulse(){cancelAnimationFrame(anim);const f=()=>{drawDish();anim=requestAnimationFrame(f)};f()}
+function incubate(){
+  $('#act').disabled=true;cols=[];
+  for(let i=0;i<5200;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*R;const x=C+Math.cos(a)*r,y=C+Math.sin(a)*r;
+    if(discs.some(d=>Math.hypot(d.x-x,d.y-y)<Math.max(22,d.zone/2*MM)+(d.zone?Math.random()*6:0)))continue;cols.push({x,y,s:3+Math.random()*4,d:Math.random()*.6,r:Math.random()<.1})}
+  const cl=$('#clock');cl.hidden=false;const t0=performance.now(),dur=4200;
+  const f=now=>{const t=Math.min(1,(now-t0)/dur);grown=t*1.0+.001;cl.textContent=Math.round(t*18)+' val. · 37 °C';drawDish();if(t<1)anim=requestAnimationFrame(f);else{grown=1;go(4)}};anim=requestAnimationFrame(f);
+}
+$('#act').onclick=()=>{
+  if(st===0)takeSample();
+  else if(st===1){cover=9999;streakDone()}
+  else if(st===2){const auto=[[C-130,C-120],[C+130,C-110],[C-120,C+130],[C+120,C+125]];for(const [x,y] of auto){if(discs.length<4&&!discs.some(d=>Math.hypot(d.x-x,d.y-y)<120))addDisc(x,y)}
+    if(discs.length<4){for(let k=0;k<200&&discs.length<4;k++){const x=C+(Math.random()-.5)*400,y=C+(Math.random()-.5)*400;if(inDish(x,y,R-40)&&!discs.some(d=>Math.hypot(d.x-x,d.y-y)<120))addDisc(x,y)}}}
+  else if(st===3)incubate();
+};
+function takeSample(){if(swabbed)return;swabbed=true;$('#swab').style.transform='translate(-36px,30px)';fb('Mėginys paimtas!');setTimeout(()=>{$('#swab').style.transform='none';go(1)},900)}
+$('#kid').addEventListener('click',()=>{if(st===0)takeSample()});
+function resetGame(){cancelAnimationFrame(anim);st=0;mask.fill(0);cover=0;discs=[];cols=[];grown=0;survivor=null;swabbed=false;$('#clock').hidden=true;fb('');go(0)}
+$('#again').onclick=resetGame;
+
+/* ---------- evolution sim ---------- */
+const sv=$('#sim'),sx=sv.getContext('2d'),GW=96,GH=60,cell=5,N=GW*GH;
+let grid=new Uint8Array(N),ab=false,run=true,hist=[],ticks=0;
+const muVals=[0,0.0002,0.001,0.004,0.015],muNames=['nėra','labai retai','retai','dažnai','labai dažnai'];
+const nb=[-1,1,-GW,GW,-GW-1,-GW+1,GW-1,GW+1];
+function seed(){grid.fill(0);for(let i=0;i<N;i++)if(Math.random()<.45)grid[i]=1;hist=[];ticks=0}
+function step(){
+  const mu=muVals[+$('#mu').value],plas=$('#plas').checked&&document.body.dataset.m==='g',useMu=document.body.dataset.m==='g'?mu:0.0015;
+  for(let n=0;n<N*.35;n++){
+    const i=(Math.random()*N)|0,v=grid[i];if(!v)continue;
+    const death=.03+(ab&&v===1?.4:0);if(Math.random()<death){grid[i]=0;continue}
+    const x=i%GW,o=nb[(Math.random()*8)|0],j=i+o,jx=j%GW;
+    if(j<0||j>=N||Math.abs(jx-x)>1)continue;
+    if(plas&&v===2&&grid[j]===1&&Math.random()<.06){grid[j]=2;continue}
+    const div=v===1?(ab?0:.5):.4;
+    if(!grid[j]&&Math.random()<div)grid[j]=(v===1&&Math.random()<useMu)?2:v;
+  }
+  ticks++;
+}
+function drawSim(){
+  const img=sx.createImageData(GW*cell,GH*cell),d=img.data;
+  for(let gy=0;gy<GH;gy++)for(let gx=0;gx<GW;gx++){const v=grid[gy*GW+gx];const col=v===1?[37,99,235]:v===2?[225,29,72]:ab?[236,214,160]:[243,213,138];
+    for(let py=0;py<cell;py++)for(let px=0;px<cell;px++){const p=((gy*cell+py)*GW*cell+gx*cell+px)*4;const edge=v&&(px===cell-1||py===cell-1);d[p]=edge?col[0]*.75:col[0];d[p+1]=edge?col[1]*.75:col[1];d[p+2]=edge?col[2]*.75:col[2];d[p+3]=255}}
+  sx.putImageData(img,0,0);
+  if(ab){sx.fillStyle='rgba(225,29,72,.9)';sx.font='800 16px Nunito,sans-serif';sx.fillText('ANTIBIOTIKAS',10,22)}
+  let s=0,r=0;for(let i=0;i<N;i++){if(grid[i]===1)s++;else if(grid[i]===2)r++}
+  $('#nS').textContent=s;$('#nR').textContent=r;$('#gen').textContent=Math.floor(ticks/4);
+  if(ticks%4===0){hist.push({r:s+r?r/(s+r):0,ab});if(hist.length>300)hist.shift()}
+  chart();
+}
+function chart(){
+  const ch=$('#chart');if(!ch.offsetWidth)return;const d=devicePixelRatio||1,w=ch.clientWidth,h=ch.clientHeight;ch.width=w*d;ch.height=h*d;const x=ch.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const dark=getComputedStyle(document.body).color;x.clearRect(0,0,w,h);
+  const n=hist.length,dx=w/300;
+  hist.forEach((p,k)=>{if(p.ab){x.fillStyle='rgba(225,29,72,.12)';x.fillRect(k*dx,0,dx+1,h)}});
+  x.strokeStyle=dark;x.globalAlpha=.3;x.beginPath();x.moveTo(0,h-1);x.lineTo(w,h-1);x.stroke();x.globalAlpha=1;
+  x.strokeStyle='#e11d48';x.lineWidth=3;x.beginPath();hist.forEach((p,k)=>{const y=h-4-p.r*(h-18);k?x.lineTo(k*dx,y):x.moveTo(0,y)});x.stroke();
+  x.fillStyle=dark;x.font='700 12px Nunito,sans-serif';x.fillText('100 %',4,12);x.fillText('0 %',4,h-6);
+}
+let last=0;function loop(now){if(run&&now-last>45){step();drawSim();last=now}requestAnimationFrame(loop)}
+$('#ab').onclick=()=>{ab=!ab;$('#ab').setAttribute('aria-pressed',ab);$('#ab').textContent=ab?'Nuimti antibiotiką':'Pridėti antibiotiką'};
+$('#play').onclick=()=>{run=!run;$('#play').textContent=run?'Pauzė':'Tęsti'};
+$('#simReset').onclick=()=>{seed();ab=false;$('#ab').setAttribute('aria-pressed',false);$('#ab').textContent='Pridėti antibiotiką';drawSim()};
+const muLbl=()=>$('#muV').textContent=muNames[+$('#mu').value];$('#mu').oninput=muLbl;muLbl();
+
+/* ---------- sequencing ---------- */
+const wt='CAC GGT GAC TCG GCG GTC TAT GAC ACG ATC'.split(' '),mt=[...wt];mt[3]='TTG';
+const aaW='His Gly Asp Ser Ala Val Tyr Asp Thr Ile'.split(' '),aaM=[...aaW];aaM[3]='Leu';
+$('#seqBtn').onclick=async()=>{
+  const el=$('#dna');$('#seqBtn').disabled=true;
+  const line=(lbl,cods,mark)=>`<div><span class="lbl">${lbl}</span>${cods.map((c,k)=>[...c].map((b,j)=>`<b class="${mark&&k===3&&j===1?'mut':''}">${b}</b>`).join('')).join('<b> </b>')}</div>`;
+  const aline=(lbl,aa,mark)=>`<div><span class="lbl">${lbl}</span>${aa.map((a,k)=>`<b class="${mark&&k===3?'mut':''}" style="width:3ch;text-align:center">${a}</b>`).join('<b> </b>')}</div>`;
+  const rows=[line('Jautri (DNR)',wt,0),line('Atspari (DNR)',mt,1),aline('Jautri (baltymas)',aaW,0),aline('Atspari (baltymas)',aaM,1)];
+  el.innerHTML='';for(const r of rows){el.insertAdjacentHTML('beforeend',r);await new Promise(r=>setTimeout(r,500))}
+  el.insertAdjacentHTML('beforeend','<div style="font-family:Nunito,sans-serif;margin-top:8px;white-space:normal">Viena raidė C→T pakeitė aminorūgštį serinas → leucinas. Vaistas nebegali prisijungti prie pakitusios DNR girazės, todėl bakterija toliau dalijasi.</div>');
+  $('#seqBtn').disabled=false;$('#seqBtn').textContent='Sekvenuoti dar kartą';
+};
+
+/* ---------- mode ---------- */
+function setMode(m){document.body.dataset.m=m;document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('mokslas-mode',m)}catch(e){};legend();drawDish();chart()}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+let m='p';try{m=localStorage.getItem('mokslas-mode')||'p'}catch(e){}
+seed();go(0);setMode(m);drawSim();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

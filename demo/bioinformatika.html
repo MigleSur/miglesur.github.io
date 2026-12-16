@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bioinformatikos detektyvas</title>
+<meta name="claude:search" content="Interaktyvi istorija lietuvių kalba apie bioinformatiko darbą: kaip bakterija Pseudomonas aeruginosa kinta cistine fibroze sergančių žmonių kvėpavimo takuose. Rask pasikeitusią DNR raidę, paleisk šešių pacientų genomų palyginimą, atrask genus, kurie mutuoja vėl ir vėl, ir surink prisitaikiusią bakteriją. Konvergentinės evoliucijos detektyvas pradinukams ir gimnazistams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ec,#221409);--ink:light-dark(#2d1b0d,#fceee0);--soft:light-dark(#7a5a3c,#d9bb9d);--or:#d9480f;--hot:#c2255c;--card:light-dark(#fff,#33200f);--line:light-dark(#f2ddc8,#4e331c);--term:#15120f;--mu:#94c11f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+body[data-m=p] .g,body[data-m=g] .p{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px)}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 6px 18px rgba(120,60,10,.09)}
+.big{border:0;background:var(--or);color:#fff;font-weight:800;font-size:20px;padding:12px 24px;border-radius:999px;min-height:52px;box-shadow:0 5px 0 #9c3307}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #9c3307}
+.big:disabled{opacity:.45;cursor:default;box-shadow:0 5px 0 #9c3307}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+section.s{padding-top:46px;padding-bottom:8px}
+section.s h2{font-size:clamp(30px,5vw,46px);margin-bottom:8px}
+.lead{font-size:19px;max-width:66ch;margin:0 0 16px}
+.step{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:999px;padding:3px 14px;font-size:15px;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-m="p">
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px clamp(16px,3vw,32px);background:var(--or);color:#fff}
+.top a{color:#fff;font-weight:800;text-decoration:none;padding:10px 0}
+.mode{display:flex;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.mode button{border:0;background:none;color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;min-height:40px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--or)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center;padding-top:24px}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,6vw,58px);color:var(--or)}
+.hero p{font-size:19px;margin:10px 0 0}
+#air{width:100%;height:auto;display:block;border-radius:24px}
+.yr{display:flex;gap:12px;align-items:center;margin-top:12px;font-weight:800}
+.yr input{flex:1;accent-color:var(--or);height:32px}
+.yr b{font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--or);min-width:5em;text-align:right}
+.q{background:var(--term);color:#ffd8a8;border-radius:16px;padding:14px 18px;margin-top:18px;font-weight:800;font-size:18px}
+</style>
+<header class="top"><a href="index.html">← Į pradžią</a><div class="mode" role="group" aria-label="Kam rodome"><button data-m="p">Pradinukams</button><button data-m="g">Gimnazistams</button></div></header>
+<section class="wrap hero">
+<div>
+<h1>Bioinformatikos detektyvas</h1>
+<p class="p"><b>Cistinė fibrozė</b> – įgimta liga. Dėl jos kvėpavimo takuose kaupiasi labai tirštos, lipnios gleivės. Tokiuose plaučiuose bakterija <i>Pseudomonas</i> gali įsikurti ir gyventi daugelį metų. Ir per tuos metus ji pamažu <b>keičiasi</b>.</p>
+<p class="g"><b>Cistinę fibrozę</b> (CF) sukelia CFTR geno mutacijos: kvėpavimo takuose kaupiasi tirštos gleivės ir išsivysto lėtinės infekcijos. Dažnas jų sukėlėjas – <i>Pseudomonas aeruginosa</i>. Ji to paties žmogaus plaučiuose gyvena metų metus, todėl bakterijų populiacija evoliucionuoja tiesiog mums stebint.</p>
+<div class="q p">Mįslė: ar kiekvieno žmogaus bakterijos keičiasi savaip, ar visos vienodai?</div>
+<div class="q g">Tyrimo klausimas: ar skirtinguose pacientuose bakterijos prisitaiko atsitiktinai, ar renkasi tuos pačius evoliucijos kelius?</div>
+</div>
+<div>
+<svg id="air" viewBox="0 0 640 380" aria-label="Kvėpavimo takų pjūvis su bakterijomis"></svg>
+<div class="yr"><label for="yrs">Laikas:</label><input type="range" id="yrs" min="0" max="10" step="0.5" value="0"><b id="yrV">0 metų</b></div>
+<p class="note">Patrauk slankiklį ir stebėk, kaip per dešimt metų keičiasi bakterijos.</p>
+</div>
+</section>
+<style>
+.figwrap{margin-top:4px}
+.figure{width:100%;height:auto;display:block}
+.figcap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:10px}
+.figcap p{margin:0;font-size:15px}
+@media(max-width:700px){.figcap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s wrap" id="fig">
+<h2>Kas vyksta kvėpavimo takuose?</h2>
+<p class="lead p">Sveikuose plaučiuose gleivės nuolat juda lauk ir išsineša bakterijas – tarsi eskalatorius. Sergant cistine fibroze gleivės tokios tirštos, kad nebejuda. Bakterija lieka viduje ir ten gyvena metų metus. O kas metus gyvendamas toje pačioje vietoje, prie jos pamažu prisitaiko.</p>
+<p class="lead g">Sveikuose kvėpavimo takuose veikia mukociliarinis klirensas: blakstienėlės stumia gleivių sluoksnį į viršų ir pašalina įkvėptas bakterijas. Sergant CF sutrinka chloro ir vandens pernaša, gleivės tampa tirštos ir sąstingusios, todėl susidaro stabili niša su deguonies gradientu. Joje <i>P. aeruginosa</i> išsilaiko dešimtmečius, o nuolatinis atrankos spaudimas kreipia jos evoliuciją nuo ūminio tipo link lėtinio.</p>
+<div class="card figwrap"><svg class="figure" viewBox="0 0 960 616" role="img" aria-label="Figūra: sveiki ir cistine fibroze paveikti kvėpavimo takai bei bakterijos prisitaikymas per metus"><style>.ft{font-family:Nunito,sans-serif;font-weight:800}.fs{font-family:Nunito,sans-serif;font-weight:700;font-size:13px}</style><text class="ft" x="20" y="26" font-size="18" fill="currentColor">A. Sveiki kvėpavimo takai</text><rect x="20" y="36" width="440" height="254" rx="14" fill="#fdeae6"/><rect x="20" y="248" width="440" height="42" fill="#e3a295"/><rect x="20" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="42" cy="272" r="7" fill="#c07a6c"/><rect x="64" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="86" cy="272" r="7" fill="#c07a6c"/><rect x="108" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="130" cy="272" r="7" fill="#c07a6c"/><rect x="152" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="174" cy="272" r="7" fill="#c07a6c"/><rect x="196" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="218" cy="272" r="7" fill="#c07a6c"/><rect x="240" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="262" cy="272" r="7" fill="#c07a6c"/><rect x="284" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="306" cy="272" r="7" fill="#c07a6c"/><rect x="328" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="350" cy="272" r="7" fill="#c07a6c"/><rect x="372" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="394" cy="272" r="7" fill="#c07a6c"/><rect x="416" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="438" cy="272" r="7" fill="#c07a6c"/><g><path d="M26 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M34 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M42 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M50 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M58 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M74 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M82 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M90 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M98 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M106 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M114 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M122 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M130 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M138 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M146 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M154 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M162 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M170 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M178 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M186 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M194 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M202 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M210 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M218 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M226 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M234 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M242 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M250 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M258 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M266 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M274 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M282 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M290 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M298 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M306 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M314 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M322 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M330 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M338 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M346 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M354 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M362 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M370 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M378 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M386 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M394 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M402 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M410 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M418 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M426 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M434 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M442 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M450 248 q3 -18 1 -36" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><rect x="20" y="206" width="440" height="42" fill="#cfe8f5" opacity=".55"/><rect x="20" y="184" width="440" height="24" fill="#dfe49a"/><text class="fs" x="36" y="68" fill="#8a5a4a">įkvėptos bakterijos</text><path d="M60 78 V120" stroke="#b08878" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M54 114 L60 128 L66 114Z" fill="#b08878"/><g transform="translate(104 86) rotate(20)"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="#1f7a64"/><path d="M13 0 q5 -5 10 0 t10 0" stroke="#1f7a64" stroke-width="2" fill="none"/></g><g transform="translate(150 110) rotate(-15)"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="#1f7a64"/><path d="M13 0 q5 -5 10 0 t10 0" stroke="#1f7a64" stroke-width="2" fill="none"/></g><path d="M150 160 H400" stroke="#2f7d4f" stroke-width="5" stroke-linecap="round"/><path d="M392 150 L416 160 L392 170Z" fill="#2f7d4f"/><text class="fs" x="150" y="146" fill="#246340">gleivės nuolat slenka ir išnešamos lauk</text><g transform="translate(250 196) rotate(0)"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="#1f7a64"/><path d="M13 0 q5 -5 10 0 t10 0" stroke="#1f7a64" stroke-width="2" fill="none"/></g><g transform="translate(330 196) rotate(0)"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="#1f7a64"/><path d="M13 0 q5 -5 10 0 t10 0" stroke="#1f7a64" stroke-width="2" fill="none"/></g><g transform="translate(404 196) rotate(0)"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="#1f7a64"/><path d="M13 0 q5 -5 10 0 t10 0" stroke="#1f7a64" stroke-width="2" fill="none"/></g><text class="fs" x="36" y="200" fill="#6a6a22">plona gleivių</text><text class="fs" x="36" y="216" fill="#6a6a22">plėvelė</text><text class="fs" x="36" y="240" fill="#2b6a86">skystis</text><text class="fs" x="448" y="272" text-anchor="end" fill="#ffffff">kvėpavimo takų ląstelės</text><text class="ft" x="500" y="26" font-size="18" fill="currentColor">B. Kvėpavimo takai sergant cistine fibroze</text><rect x="500" y="36" width="440" height="254" rx="14" fill="#fdf2e2"/><rect x="500" y="248" width="440" height="42" fill="#e3a295"/><rect x="500" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="522" cy="272" r="7" fill="#c07a6c"/><rect x="544" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="566" cy="272" r="7" fill="#c07a6c"/><rect x="588" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="610" cy="272" r="7" fill="#c07a6c"/><rect x="632" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="654" cy="272" r="7" fill="#c07a6c"/><rect x="676" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="698" cy="272" r="7" fill="#c07a6c"/><rect x="720" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="742" cy="272" r="7" fill="#c07a6c"/><rect x="764" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="786" cy="272" r="7" fill="#c07a6c"/><rect x="808" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="830" cy="272" r="7" fill="#c07a6c"/><rect x="852" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="874" cy="272" r="7" fill="#c07a6c"/><rect x="896" y="248" width="44" height="42" fill="none" stroke="#cf8678" stroke-width="2"/><circle cx="918" cy="272" r="7" fill="#c07a6c"/><g><path d="M506 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M514 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M522 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M530 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M538 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M546 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M554 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M562 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M570 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M578 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M586 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M594 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M602 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M610 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M618 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M626 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M634 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M642 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M650 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M658 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M666 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M674 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M682 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M690 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M698 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M706 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M714 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M722 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M730 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M738 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M746 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M754 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M762 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M770 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M778 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M786 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M794 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M802 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M810 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M818 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M826 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M834 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M842 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M850 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M858 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M866 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M874 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M882 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M890 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M898 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M906 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M914 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M922 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M930 248 q12 -6 16 -2" stroke="#c9776a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path d="M500 248 V130 q55 -16 110 2 t110 0 t110 2 t110 -6 V248Z" fill="#cdd36a"/><path d="M500 248 V130 q55 -16 110 2 t110 0 t110 2 t110 -6" fill="none" stroke="#b4bb4e" stroke-width="3"/><g transform="translate(566 172) rotate(0)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(602 196) rotate(25)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(578 220) rotate(-15)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(626 166) rotate(-40)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(652 204) rotate(10)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(694 184) rotate(30)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(730 212) rotate(-20)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(766 172) rotate(15)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(804 202) rotate(-35)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(842 178) rotate(20)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(876 208) rotate(0)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(706 230) rotate(-10)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><g transform="translate(548 198) rotate(35)"><rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#1f7a64"/></g><text class="fs" x="514" y="112" fill="#6a6a22">tirštos, lipnios gleivės – nebejuda</text><path d="M560 118 V134" stroke="#8a8a3a" stroke-width="2.5"/><path d="M554 130 L560 142 L566 130Z" fill="#8a8a3a"/><text class="fs" x="926" y="112" text-anchor="end" fill="#17584a">bakterijos lieka ir dauginasi</text><path d="M880 118 V158" stroke="#17584a" stroke-width="2.5"/><path d="M874 154 L880 166 L886 154Z" fill="#17584a"/><text class="fs" x="514" y="242" fill="#5c4a12">blakstienėlės įstrigusios</text><text class="fs" x="926" y="242" text-anchor="end" fill="#5c4a12">giliau – mažai deguonies</text><text class="ft" x="20" y="348" font-size="18" fill="currentColor">C. Ką su bakterija padaro metai šiuose namuose</text><rect x="20" y="362" width="920" height="34" rx="12" fill="#f6dfc8"/><text class="fs" x="34" y="384" fill="#7a4a1a">Atranka spaudžia iš visų pusių: imuninės ląstelės · antibiotikai · mažai deguonies · tirštos gleivės</text><path d="M170 400 V418" stroke="#c98a4a" stroke-width="3" stroke-linecap="round"/><path d="M164 414 L170 426 L176 414Z" fill="#c98a4a"/><path d="M400 400 V418" stroke="#c98a4a" stroke-width="3" stroke-linecap="round"/><path d="M394 414 L400 426 L406 414Z" fill="#c98a4a"/><path d="M630 400 V418" stroke="#c98a4a" stroke-width="3" stroke-linecap="round"/><path d="M624 414 L630 426 L636 414Z" fill="#c98a4a"/><path d="M860 400 V418" stroke="#c98a4a" stroke-width="3" stroke-linecap="round"/><path d="M854 414 L860 426 L866 414Z" fill="#c98a4a"/><path d="M180 484 q9 -11 18 0 t18 0 t15 0" stroke="#1f7a64" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="120" y="471" width="60" height="26" rx="13" fill="#1f7a64"/><path d="M413 484 q9 -11 18 0 t18 0 t15 0" stroke="#1f7a64" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="353" y="471" width="60" height="26" rx="13" fill="#1f7a64"/><ellipse cx="616" cy="484" rx="54" ry="34" fill="#c0d94a" opacity=".55"/><rect x="586" y="471" width="60" height="26" rx="13" fill="#1f7a64"/><ellipse cx="849" cy="484" rx="54" ry="34" fill="#c0d94a" opacity=".55"/><rect x="819" y="471" width="60" height="26" rx="13" fill="#1f7a64"/><rect x="819" y="465" width="13" height="12" rx="4" fill="#d9480f"/><path d="M826 463 V444" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/><path d="M820 450 L826 440 L832 450 Z" fill="#d9480f"/><rect x="817" y="426" width="18" height="9" rx="4.5" fill="#c2255c"/><text class="ft" x="809" y="510" font-size="15" fill="#c2255c">✶</text><text class="ft" x="853" y="514" font-size="15" fill="#c2255c">✶</text><text class="ft" x="883" y="504" font-size="15" fill="#c2255c">✶</text><text class="ft" x="875" y="458" font-size="15" fill="#c2255c">✶</text><path d="M60 540 H900" stroke="#9b8775" stroke-width="4" stroke-linecap="round"/><path d="M892 531 L916 540 L892 549Z" fill="#9b8775"/><circle cx="150" cy="540" r="7" fill="#d9480f"/><text class="ft" x="150" y="526" font-size="14" text-anchor="middle" fill="#d9480f">0 metų</text><text class="ft" x="150" y="572" font-size="16" text-anchor="middle" fill="currentColor">Atkeliauja</text><text class="fs" x="150" y="592" text-anchor="middle" fill="currentColor" opacity=".75">juda, turi žiuželį</text><text class="fs" x="150" y="609" text-anchor="middle" fill="currentColor" opacity=".75">gyvena atskirai</text><circle cx="383" cy="540" r="7" fill="#d9480f"/><text class="ft" x="383" y="526" font-size="14" text-anchor="middle" fill="#d9480f">1–2 metai</text><text class="ft" x="383" y="572" font-size="16" text-anchor="middle" fill="currentColor">Įsikuria</text><text class="fs" x="383" y="592" text-anchor="middle" fill="currentColor" opacity=".75">pradeda burtis</text><text class="fs" x="383" y="609" text-anchor="middle" fill="currentColor" opacity=".75">į sankaupas</text><circle cx="616" cy="540" r="7" fill="#d9480f"/><text class="ft" x="616" y="526" font-size="14" text-anchor="middle" fill="#d9480f">3–6 metai</text><text class="ft" x="616" y="572" font-size="16" text-anchor="middle" fill="currentColor">Apsigaubia gleivėmis</text><text class="fs" x="616" y="592" text-anchor="middle" fill="currentColor" opacity=".75">žiuželio nebelieka,</text><text class="fs" x="616" y="609" text-anchor="middle" fill="currentColor" opacity=".75">tampa mukoidinė</text><circle cx="849" cy="540" r="7" fill="#d9480f"/><text class="ft" x="849" y="526" font-size="14" text-anchor="middle" fill="#d9480f">7+ metų</text><text class="ft" x="849" y="572" font-size="16" text-anchor="middle" fill="currentColor">Prisitaiko galutinai</text><text class="fs" x="849" y="592" text-anchor="middle" fill="currentColor" opacity=".75">atspari vaistams,</text><text class="fs" x="849" y="609" text-anchor="middle" fill="currentColor" opacity=".75">kaupia mutacijas</text></svg><div class="figcap"><p><b>A.</b> Blakstienėlės plaka ir kaip eskalatorius išstumia gleives kartu su jose įstrigusiomis bakterijomis.</p><p><b>B.</b> Gleivės nebejuda. Bakterijai tai saugus namas, kuriame ji gali gyventi dešimtmečius.</p></div></div>
+<p class="note">Schema supaprastinta: proporcijos ir laiko tarpai apytikriai, pokyčių eiliškumas kiekvienam žmogui šiek tiek skiriasi.</p>
+</section>
+<style>
+.spot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:880px){.spot{grid-template-columns:minmax(0,1fr)}}
+.sq{font:800 clamp(15px,2.3vw,23px)/1 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 16px}
+.sq button,.sq b{width:1.3em;height:1.65em;display:grid;place-items:center;border-radius:6px;color:#fff;border:0;padding:0;font:inherit}
+.sq button:hover{filter:brightness(1.12)}
+.sq .ok{outline:4px solid var(--hot);outline-offset:-1px;animation:pop .5s}
+.sq .no{animation:shk .3s}
+@keyframes pop{50%{transform:scale(1.3)}}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.timer{font-family:"Baloo 2",sans-serif;font-size:clamp(34px,6vw,52px);color:var(--or);line-height:1}
+.res{font-weight:800;font-size:19px;min-height:1.5em;margin:4px 0 0}
+</style>
+<section class="s wrap">
+<span class="step">1 užduotis</span>
+<h2>Rask skirtumą!</h2>
+<p class="lead p">Štai ta pati bakterijos DNR vieta: kai vaikas susirgo ir praėjus aštuoneriems metams. Viena raidė pasikeitė. Surask ją ir paspausk!</p>
+<p class="lead g">Tas pats genomo regionas ankstyvajame ir vėlyvajame (po aštuonerių metų) izoliate. Raskite pakitusią bazę – nuo to prasideda kiekviena genomų palyginimo analizė.</p>
+<div class="spot">
+<div class="card">
+<b>Pradžioje:</b><div class="sq" id="sqA"></div>
+<b>Po aštuonerių metų:</b><div class="sq" id="sqB"></div>
+<p class="res" id="spotRes" aria-live="polite"></p>
+</div>
+<div class="card">
+<div class="timer" id="bigN">32</div>
+<p id="spotTxt">Tiek raidžių yra šiose dviejose eilutėse. Visame bakterijos genome jų – 6 300 000.</p>
+<p class="g" id="spotG"></p>
+</div>
+</div>
+</section>
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;display:block}
+.term{background:var(--term);color:#b9ec8a;font:600 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;border-radius:16px;padding:14px;height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.term .c{color:#ffd8a8}.term .d{color:#7d8f84}.term .h{color:#fff;background:#c2255c;border-radius:3px;padding:0 3px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tip{position:fixed;pointer-events:none;background:var(--term);color:#fff;font-weight:700;font-size:14px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .15s;z-index:9;transform:translate(-50%,-140%)}
+</style>
+<section class="s wrap">
+<span class="step">2 užduotis</span>
+<h2>Palygink šešių pacientų bakterijas</h2>
+<p class="lead p">Visą bakterijos DNR – daugiau nei 6 milijonus raidžių – perskaityti akimis užtruktų amžinybę. Todėl bioinformatikai rašo programas, kurios tai padaro už juos. Paleisk kompiuterį!</p>
+<p class="lead g">Kiekvieno paciento ankstyvąjį ir vėlyvąjį izoliatą sekvenuojame, nuskaitymus sulyginame su etaloniniu <i>P. aeruginosa</i> genomu (apie 6,3 mln. bazių porų) ir surandame naujai atsiradusias mutacijas. Svarbu: kiekvienas pacientas užsikrėtė atskirai, tad padermės tarpusavyje nesusijusios.</p>
+<div class="lab">
+<div class="card">
+<svg id="map" viewBox="0 0 780 430" aria-label="Šešių pacientų genomų žemėlapis su mutacijomis"></svg>
+<div class="btns"><button class="big" id="run">Paleisti analizę</button><button class="big" id="stack" disabled>Sudėti vieną ant kito</button></div>
+<p class="note">Kiekvienas taškas – mutacija. Užvesk pelę arba paliesk tašką ir pamatysi, kuriame gene ji yra.</p>
+</div>
+<div class="term" id="term"><span class="d"># bioinformatiko kompiuteris laukia…</span></div>
+</div>
+<div class="tip" id="tip" aria-hidden="true"></div>
+</section>
+<style>
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.build{grid-template-columns:minmax(0,1fr)}}
+.genes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.gene{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:13px 15px;color:var(--ink);text-align:left;min-height:116px}
+.gene[aria-pressed=true]{border-color:var(--or);background:light-dark(#fff1e6,#45290f)}
+.gene h3{font-size:21px}
+.gene i{font-style:italic;font-family:ui-monospace,Menlo,monospace;font-weight:800;color:var(--or);font-size:15px}
+.gene .cnt{display:block;font-weight:800;font-size:13px;color:var(--hot);margin-top:4px}
+#bug{width:100%;height:auto;display:block;background:light-dark(#f6f1e4,#1b1109);border-radius:24px}
+.bugt{font-weight:800;font-size:18px;min-height:4.5em;margin:12px 0 0}
+.genedet{margin:10px 0 0;font-size:16px}
+</style>
+<section class="s wrap" id="s3" hidden>
+<span class="step">3 užduotis</span>
+<h2>Ką daro šie genai?</h2>
+<p class="lead p">Paspausk kiekvieną geną ir pažiūrėk, kas nutinka bakterijai. Taip surinksi bakteriją, kuri puikiai prisitaikiusi gyventi gleivėse.</p>
+<p class="lead g">Spustelėkite kiekvieną dažnai mutuojantį geną. Atkreipkite dėmesį: beveik visos šios mutacijos genus <b>išjungia</b>. Čia praradimas yra laimėjimas.</p>
+<div class="build">
+<div><div class="genes" id="genes"></div><p class="genedet" id="geneDet"></p></div>
+<div><svg id="bug" viewBox="0 0 520 330" aria-label="Bakterija, kuri keičiasi"></svg><p class="bugt" id="bugT" aria-live="polite">Čia bakterija, ką tik patekusi į kvėpavimo takus. Ji turi žiuželį, plaukioja ir „šnekučiuojasi“ su kitomis.</p></div>
+</div>
+</section>
+<style>
+.ans{background:var(--or);color:#fff;margin-top:50px;padding:38px 0 42px}
+.ans h2{font-size:clamp(32px,5.5vw,52px)}
+.ans .lead{color:#fff}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:880px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp .card{color:var(--ink)}
+.cmp h3{font-size:23px;color:var(--or);margin-bottom:6px}
+.fish{width:100%;height:auto;display:block;margin-bottom:6px}
+.num{font-family:"Baloo 2",sans-serif;font-size:clamp(32px,5vw,46px);line-height:1;color:var(--hot)}
+.ans .note{color:#ffe0cc}
+.job{background:var(--card);color:var(--ink);border-radius:20px;padding:18px 20px;margin-top:22px}
+.job h3{font-size:24px;color:var(--or)}
+.job ul{margin:8px 0 0;padding-left:22px}
+.job li{margin:4px 0}
+</style>
+<section class="ans" id="s4" hidden><div class="wrap">
+<h2>Byla išspręsta: konvergentinė evoliucija</h2>
+<p class="lead p">Šeši skirtingi vaikai, šešios nesusijusios bakterijos – bet jos pasikeitė <b>tuose pačiuose genuose</b>. Kodėl? Todėl, kad gleivėse geriausiai išgyvena tie, kurie apsigaubia gleivių apsiaustu, numeta žiuželį ir išstumia vaistus. Gamta vis iš naujo „atranda“ tą patį sprendimą.</p>
+<p class="lead g">Nepriklausomos padermės skirtinguose šeimininkuose įgijo mutacijų tuose pačiuose genuose. Atsitiktinumo tikimybė čia labai maža, todėl toks sutapimas yra natūraliosios atrankos pėdsakas. Tokie pakartotinai mutuojantys genai vadinami <b>patoadaptyviais</b>.</p>
+<div class="cmp">
+<div class="card"><svg class="fish" viewBox="0 0 300 168" aria-label="Ryklys ir delfinas: panaši kūno forma, skirtingos uodegos"><g fill="#6b8299"><path d="M18 54 Q70 26 152 34 Q206 40 238 54 L272 22 L262 54 L272 86 L238 58 Q206 70 152 72 Q70 76 18 54Z"/><path d="M112 34 L132 6 L146 37Z"/><path d="M112 64 L98 88 L136 70Z"/></g><circle cx="38" cy="50" r="3.2" fill="#1d2b36"/><g stroke="#54697e" stroke-width="2" fill="none"><path d="M62 42 q-3 10 0 20"/><path d="M70 41 q-3 11 0 22"/><path d="M78 41 q-3 11 0 22"/></g><text x="16" y="24" font-family="Nunito" font-weight="800" font-size="14" fill="#6b8299">ryklys</text><g fill="#9fb3c4"><path d="M14 130 L42 122 Q64 108 112 108 Q168 109 212 124 Q230 128 244 130 Q230 132 212 136 Q168 151 112 152 Q64 152 42 138Z"/><path d="M118 110 L138 86 L152 112Z"/><path d="M118 140 L104 160 L140 146Z"/><path d="M236 130 Q258 116 284 112 Q266 126 262 130 Q266 134 284 148 Q258 144 236 130Z"/></g><circle cx="46" cy="126" r="3.2" fill="#1d2b36"/><text x="16" y="102" font-family="Nunito" font-weight="800" font-size="14" fill="#7f94a7">delfinas</text></svg><h3>Kaip ryklys ir delfinas</h3><p>Jie visai ne giminės: vienas – žuvis, kitas – žinduolis. Bet abiejų kūnas verpstės formos, su smailiu priekiu ir pelekais, nes vandenyje toks kūnas patiria mažiausią pasipriešinimą. Uodegos vis dėlto skirtingos: ryklio stačia, delfino – gulsčia. Ta pati problema – tas pats sprendimas.</p></div>
+<div class="card"><div class="num">52</div><h3>Tikras tyrimas</h3><p class="p">Mokslininkai Danijoje palygino šimtus bakterijų genomų iš dešimčių jaunų pacientų. Jie rado net 52 genus, kurie keičiasi vėl ir vėl.</p><p class="g">Marvig ir kolegos (2015) sekvenavo 474 izoliatus iš 34 jaunų CF pacientų ir 36 bakterijų linijose aptiko konvergentinę evoliuciją 52 genuose. <i>mucA</i>, <i>lasR</i> ir <i>mexZ</i> – vieni dažniausiai mutuojančių.</p></div>
+<div class="card"><svg class="fish" viewBox="0 0 300 110" aria-label="Kreivė, kurios tęsinys numatomas"><polyline points="16,92 60,78 104,58 148,44" fill="none" stroke="#c2255c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="148,44 192,34 236,20 272,14" fill="none" stroke="#c2255c" stroke-width="7" stroke-dasharray="3 13" stroke-linecap="round"/><circle cx="148" cy="44" r="8" fill="#c2255c"/><text x="150" y="70" font-family="Nunito" font-weight="800" font-size="15" fill="#9b8775">šiandien</text><text x="286" y="30" text-anchor="end" font-family="Nunito" font-weight="800" font-size="15" fill="#c2255c">rytoj?</text></svg><h3 class="p">Kam to reikia?</h3><h3 class="g">Prognozuoti evoliuciją</h3><p class="p">Jei žinome, kaip bakterijos keisis, gydytojai gali tam pasiruošti iš anksto ir parinkti tinkamesnius vaistus.</p><p class="g">Jei evoliucija kartojasi, ją galima numatyti: iš genomo nuspėti, kurie vaistai nebeveiks, anksti pastebėti pavojingus pokyčius ir ieškoti naujų taikinių, pavyzdžiui, alginato gamybos.</p></div>
+</div>
+<div class="job">
+<h3>Štai ką dirba bioinformatikas</h3>
+<p class="p">Jis neturi nei mikroskopo, nei pipetės. Jo įrankiai – kompiuteris ir programos, kurias jis pats rašo. Bioinformatikas ieško dėsningumų milijonuose DNR raidžių: tenai, kur akys nieko nepamatytų, jis randa istoriją.</p>
+<p class="g">Bioinformatika jungia tris dalykus: biologiją (ką reiškia radinys), programavimą (kaip apdoroti milijonus eilučių) ir statistiką (ar tai tikrai ne atsitiktinumas). Tipiškas kelias: nuskaitymų kokybės patikra → sulyginimas su etaloniniu genomu → variantų paieška → anotacija → statistinis patikrinimas, ar genas mutuoja dažniau, nei tikėtumeis atsitiktinai.</p>
+<ul class="g"><li>Įrankiai: Python arba R, komandinė eilutė, Git</li><li>Naudingi dalykai mokykloje: biologija, matematika, informatika</li><li>Daug darbo – atviruose duomenyse, kuriuos gali atsisiųsti bet kas</li></ul>
+<p class="p" style="margin-top:10px"><b>Smalsumas, kantrybė ir šiek tiek programavimo – ir tu gali spręsti tokias bylas.</b></p>
+</div>
+<p class="note">Pacientai, mutacijų vietos ir skaičiai šioje iliustracijoje sugalvoti, kad būtų paprasčiau. Genai ir jų vaidmuo – kaip tikruose tyrimuose.</p>
+</div></section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const isP=()=>document.body.dataset.m==='p';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const col={A:'#f59f00',T:'#0ca678',G:'#4c6ef5',C:'#e8590c'};
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+/* ---------- airway scene ---------- */
+const air=$('#air');
+const bugs=Array.from({length:15},()=>({x:120+rnd()*400,y:120+rnd()*150,a:rnd()*6.28,ph:rnd()*6.28,s:.8+rnd()*.35}));
+function airDraw(t){
+  const y=+$('#yrs').value,fl=Math.max(0,1-y/5),sl=Math.min(1,Math.max(0,(y-2)/5));
+  let s='<rect width="640" height="380" fill="#f5b3a8"/><path d="M0 0 H640 V72 Q320 42 0 72Z" fill="#e3877c"/><path d="M0 380 H640 V308 Q320 338 0 308Z" fill="#e3877c"/>';
+  for(let k=0;k<40;k++){const x=k*16+5,w=Math.sin(t/420+k)*4;s+=`<path d="M${x} 68 q3 10 ${w} 18" stroke="#c4675c" stroke-width="2" fill="none"/><path d="M${x} 312 q3 -10 ${w} -18" stroke="#c4675c" stroke-width="2" fill="none"/>`}
+  s+='<path d="M0 92 Q160 72 320 94 T640 90 V290 Q480 310 320 288 T0 292Z" fill="#d8dd7c" opacity=".85"/>';
+  s+='<text x="22" y="40" font-family="Nunito" font-weight="800" font-size="15" fill="#7a3630">kvėpavimo takų sienelė</text>';
+  s+='<text x="22" y="120" font-family="Nunito" font-weight="800" font-size="15" fill="#6a6a22">tirštos gleivės</text>';
+  for(const b of bugs){
+    const dr=fl*22,cx=b.x+Math.cos(t/900+b.ph)*dr,cy=b.y+Math.sin(t/700+b.ph)*dr*.6,ang=(b.a+Math.sin(t/1500+b.ph)*fl*.5)*57.3;
+    s+=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${b.s})">`;
+    if(sl>0)s+=`<rect x="-32" y="-19" width="64" height="38" rx="19" fill="#c0d94a" opacity="${(sl*.8).toFixed(2)}"/>`;
+    s+='<rect x="-20" y="-8" width="40" height="16" rx="8" fill="#1f7a64"/><path d="M-12 0 q6 -5 12 0 t12 0" stroke="#aee8d6" stroke-width="2" fill="none"/>';
+    if(fl>.02)s+=`<path d="M20 0 q8 ${(-7*Math.sin(t/130+b.ph)).toFixed(1)} 16 0 t16 0 t13 0" stroke="#1f7a64" stroke-width="2.5" fill="none" opacity="${fl.toFixed(2)}"/>`;
+    s+='</g>';
+  }
+  s+=`<text x="618" y="362" text-anchor="end" font-family="Nunito" font-weight="800" font-size="15" fill="#7a3630">${isP()?'bakterija Pseudomonas':'P. aeruginosa'}</text>`;
+  air.innerHTML=s;
+}
+function airLoop(t){airDraw(t);if(!reduce)requestAnimationFrame(airLoop)}
+requestAnimationFrame(airLoop);
+function yrLbl(){const v=+$('#yrs').value,n=Math.round(v);$('#yrV').textContent=n===0?'0 metų':n===1?'1 metai':n%10===1&&n!==11?n+' metai':n+' metų'}
+$('#yrs').oninput=()=>{yrLbl();if(reduce)airDraw(0)};yrLbl();
+
+/* ---------- task 1: spot the difference ---------- */
+const SA='ATGCTGACCCAGCGTTTGGAACAGGCTCTGAC',P=21,SB=SA.slice(0,P)+'T'+SA.slice(P+1);
+let done=false;
+$('#sqA').innerHTML=[...SA].map(c=>`<b style="background:${col[c]}">${c}</b>`).join('');
+$('#sqB').innerHTML=[...SB].map((c,i)=>`<button data-i="${i}" style="background:${col[c]}" aria-label="raidė ${c}, pozicija ${i+1}">${c}</button>`).join('');
+$('#sqB').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||done)return;
+  const i=+b.dataset.i;
+  if(i===P){
+    done=true;b.classList.add('ok');$('#sqA').children[P].classList.add('ok');
+    $('#spotRes').textContent=isP()?'Radai! C pavirto į T.':'Rasta: C→T, 22-oji pozicija.';
+    $('#bigN').textContent='6 300 000';
+    $('#spotTxt').textContent='Tiek raidžių reikėtų patikrinti visame genome. Net jei spėtum po vieną raidę per sekundę ir nė karto nesustotum, užtruktum beveik 73 paras. O tokių genomų čia – dvylika. Kompiuteris juos palygina per kelias minutes.';
+    $('#spotG').textContent='Ši mutacija kodoną CAG (glutaminas) paverčia į TAG – stop kodoną. Baltymo sintezė nutrūksta per anksti, ir baltymas nebeveikia. Tai mucA genas: prisiminkite jį, netrukus sugrįš.';
+  }else{
+    b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+    $('#spotRes').textContent='Ne ši – žiūrėk atidžiau!';
+  }
+});
+
+/* ---------- task 2: compare six genomes ---------- */
+const GENES=[
+ {id:'mucA',mb:.83,who:[0,1,3,4,5],nick:'Gleivių apsiaustas'},
+ {id:'fliC',mb:1.19,who:[0,3,4],nick:'Numestas žiuželis'},
+ {id:'lasR',mb:1.56,who:[0,2,3,5],nick:'Tylos režimas'},
+ {id:'mexZ',mb:2.21,who:[1,2,4,5],nick:'Vaistų siurblys'},
+ {id:'mutS',mb:4.06,who:[2,4],nick:'Sugedęs korektorius'}];
+const GEN=6.3,X0=118,X1=752,Y0=58,DY=52,px=mb=>X0+(mb/GEN)*(X1-X0);
+const noise=[];
+for(let p=0;p<6;p++){const n=3+Math.floor(rnd()*4),a=[];for(let k=0;k<n;k++)a.push(+(rnd()*GEN).toFixed(2));noise.push(a)}
+const map=$('#map'),tip=$('#tip');
+let shown=-1,stacked=false;
+function mapDraw(){
+  map.setAttribute('viewBox',stacked?'0 118 780 172':'0 0 780 430');
+  let s='';
+  if(!stacked){
+    for(let p=0;p<6;p++){
+      const y=Y0+p*DY;
+      s+=`<text x="104" y="${y+5}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="15" fill="currentColor">Pacientas ${p+1}</text>`;
+      s+=`<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#c9b49c" stroke-width="4" stroke-linecap="round"/>`;
+      if(p<=shown){
+        for(const m of noise[p])s+=`<circle class="dot" data-g="" cx="${px(m).toFixed(1)}" cy="${y}" r="5" fill="#9b8775"/>`;
+        for(const g of GENES)if(g.who.includes(p))s+=`<circle class="dot" data-g="${g.id}" cx="${px(g.mb).toFixed(1)}" cy="${y}" r="7.5" fill="#c2255c"/>`;
+      }
+    }
+  }else{
+    const y=236;
+    s+=`<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#c9b49c" stroke-width="5" stroke-linecap="round"/>`;
+    s+=`<text x="104" y="${y+5}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="15" fill="currentColor">visi kartu</text>`;
+    for(let p=0;p<6;p++)for(const m of noise[p])s+=`<circle class="dot" cx="${px(m).toFixed(1)}" cy="${y}" r="5" fill="#9b8775"/>`;
+    for(const g of GENES){
+      const x=px(g.mb);
+      g.who.forEach((p,k)=>{s+=`<circle class="dot" data-g="${g.id}" cx="${x.toFixed(1)}" cy="${(y-14-k*15).toFixed(1)}" r="7.5" fill="#c2255c"/>`});
+      s+=`<text x="${x.toFixed(1)}" y="${(y-24-g.who.length*15).toFixed(1)}" text-anchor="middle" font-family="ui-monospace,monospace" font-style="italic" font-weight="800" font-size="15" fill="#d9480f">${g.id}</text>`;
+      s+=`<text x="${x.toFixed(1)}" y="${y+24}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#c2255c">${g.who.length}/6</text>`;
+    }
+  }
+  const ay=stacked?282:412;
+  s+=`<text x="${X0}" y="${ay}" font-family="Nunito" font-weight="700" font-size="13" fill="#9b8775">0</text><text x="${X1}" y="${ay}" text-anchor="end" font-family="Nunito" font-weight="700" font-size="13" fill="#9b8775">6,3 mln. bazių porų</text>`;
+  map.innerHTML=s;
+}
+mapDraw();
+map.addEventListener('pointermove',e=>{
+  const d=e.target.closest('.dot');
+  if(!d){tip.style.opacity=0;return}
+  const g=GENES.find(x=>x.id===d.dataset.g);
+  tip.textContent=g?(isP()?g.nick+' ('+g.id+')':g.id+' – '+g.nick):(isP()?'paprasta mutacija':'mutacija be aiškaus pasikartojimo');
+  tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.style.opacity=1;
+});
+map.addEventListener('pointerleave',()=>tip.style.opacity=0);
+function mutN(n){const d=n%10,dd=n%100;
+  if(d===1&&dd!==11)return n+' nauja mutacija';
+  if(d>=2&&d<=9&&!(dd>=12&&dd<=19))return n+' naujos mutacijos';
+  return n+' naujų mutacijų';}
+const TOT=noise.reduce((a,b)=>a+b.length,0)+GENES.reduce((a,g)=>a+g.who.length,0);
+const term=$('#term'),wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+async function say(html,ms=380){term.insertAdjacentHTML('beforeend',html+'\n');term.scrollTop=term.scrollHeight;await wait(ms)}
+$('#run').onclick=async()=>{
+  $('#run').disabled=true;term.innerHTML='';
+  await say('<span class="c">$</span> fastqc *.fastq.gz',500);
+  await say('<span class="d">  nuskaitymų kokybė: gera (12 mėginių)</span>',500);
+  await say('<span class="c">$</span> bwa mem referencija.fasta pacientas_*.fastq.gz',500);
+  for(let p=0;p<6;p++){
+    shown=p;mapDraw();
+    const n=noise[p].length+GENES.filter(g=>g.who.includes(p)).length;
+    await say(`<span class="d">  Pacientas ${p+1}: sulyginta 98,${2+p} % – rasta <b>${mutN(n)}</b></span>`,620);
+  }
+  await say(`<span class="c">$</span> bcftools call → iš viso ${mutN(TOT)}`,600);
+  await say('<span class="d">\n# Kiekvienas pacientas – sava bakterija. Ar jos keitėsi vienodai?</span>',700);
+  await say('<span class="h">  Paspausk „Sudėti vieną ant kito“</span>',200);
+  $('#stack').disabled=false;
+};
+$('#stack').onclick=async()=>{
+  $('#stack').disabled=true;stacked=true;mapDraw();
+  await say('<span class="c">$</span> sudedame visų pacientų mutacijas į vieną eilutę…',800);
+  for(const g of GENES)await say(`<span class="h">  ${g.id}</span> <span class="d">– mutavo ${g.who.length} pacientams iš 6</span>`,520);
+  await say('<span class="d">\n# Pilki taškai išsibarstę atsitiktinai.</span>',500);
+  await say('<span class="d"># Bet penkiose vietose mutacijos sutampa. Tai ne atsitiktinumas!</span>',700);
+  $('#s3').hidden=false;
+  $('#s3').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+};
+
+/* ---------- task 3: what the genes do ---------- */
+const GI=[
+ {id:'mucA',nick:'Gleivių apsiaustas',
+  p:'Sugedus šiam genui bakterija ima gaminti daugybę savų gleivių ir apsigaubia jomis kaip apsiaustu. Imuninės ląstelės ir vaistai jos nebepasiekia.',
+  g:'MucA slopina sigma faktorių AlgU. Išjungus mucA, gaminama daug alginato – padermė tampa mukoidinė. Toks gleivių šarvas apsaugo nuo imuninių ląstelių ir sunkina antibiotikų prieigą.',
+  say:'Bakterija apsigaubė storu gleivių apsiaustu.'},
+ {id:'fliC',nick:'Numestas žiuželis',
+  p:'Žiuželis – tai uodegėlė, su kuria bakterija plaukia. Bet imuninė sistema ją labai lengvai pastebi! Gleivėse plaukioti vis tiek nelabai pavyksta, todėl bakterija žiuželio atsisako ir tampa nepastebima.',
+  g:'Flagelinas – stiprus imuninės sistemos signalas, atpažįstamas TLR5 receptoriaus. Žiuželio genų mutacijos padaro bakteriją nejudrią, bet kur kas mažiau matomą šeimininkui.',
+  say:'Žiuželio nebėra – bakterija nebejuda, bet ir imuninė sistema jos nebepastebi.'},
+ {id:'lasR',nick:'Tylos režimas',
+  p:'Bakterijos tarpusavyje „šnekasi“ cheminiais signalais ir susitaria veikti kartu. Plaučiuose daugelis jų nustoja klausytis – ir taip sutaupo daug energijos.',
+  g:'LasR – pagrindinis kvorumo jutimo reguliatorius. Jo netekusios bakterijos nebegamina dalies virulentiškumo veiksnių, tačiau dažnai geriau įsisavina maisto medžiagas ir sparčiau auga lėtinės infekcijos sąlygomis.',
+  say:'Cheminiai signalai nutilo. Bakterija tyli ir taupo jėgas.'},
+ {id:'mexZ',nick:'Vaistų siurblys',
+  p:'Šis genas veikia kaip stabdys vaistų siurbliui. Kai stabdys sugenda, siurblys dirba be perstojo ir išstumia antibiotikus laukan.',
+  g:'MexZ slopina MexXY efliukso siurblį. Praradus mexZ funkciją, siurblys gaminamas nuolat ir šalina aminoglikozidus bei kitus antibiotikus – atsiranda atsparumas.',
+  say:'Siurblys įjungtas nuolat: vaistai išmetami laukan.'},
+ {id:'mutS',nick:'Sugedęs korektorius',
+  p:'Šis genas taiso klaidas, atsiradusias kopijuojant DNR – tarsi rašybos tikrintuvas. Jam sugedus, klaidų kaupiasi dešimtis kartų daugiau. Dauguma jų kenkia, bet kai kurios atsitiktinai padeda išgyventi.',
+  g:'MutS – DNR nesutapimų taisymo sistemos dalis. Jos praradimas sukuria hipermutatorių: mutacijų dažnis išauga dešimtimis ar šimtais kartų. Tai pagreitina prisitaikymą, bet kaupia ir žalingas mutacijas.',
+  say:'Klaidų taisymas sugedo – mutacijos dabar kaupiasi daug greičiau.'}];
+const on=new Set();
+$('#genes').innerHTML=GI.map(g=>`<button class="gene" data-id="${g.id}" aria-pressed="false"><h3>${g.nick}</h3><i>${g.id}</i><span class="cnt">${GENES.find(x=>x.id===g.id).who.length} pacientams iš 6</span></button>`).join('');
+const bug=$('#bug');
+function bugDraw(){
+  const sl=on.has('mucA'),nf=on.has('fliC'),nt=on.has('lasR'),pm=on.has('mexZ'),mu=on.has('mutS');
+  let s='';
+  if(sl)s+='<ellipse cx="250" cy="165" rx="168" ry="104" fill="#c0d94a" opacity=".5"/><ellipse cx="250" cy="165" rx="140" ry="86" fill="#c0d94a" opacity=".45"/>';
+  if(!nf)s+='<path d="M372 165 q22 -26 44 0 t44 0 t38 0" stroke="#1f7a64" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  s+='<rect x="124" y="123" width="250" height="84" rx="42" fill="#1f7a64"/>';
+  s+='<path d="M158 165 q22 -20 44 0 t44 0 t44 0 t44 0" stroke="#7fd9bd" stroke-width="5" fill="none" opacity=".55"/>';
+  s+='<circle cx="196" cy="151" r="7" fill="#fff"/><circle cx="198" cy="153" r="3.4" fill="#17584a"/>';
+  s+='<circle cx="236" cy="151" r="7" fill="#fff"/><circle cx="238" cy="153" r="3.4" fill="#17584a"/>';
+  s+=`<path d="M198 186 q26 ${nt?6:16} 52 0" stroke="#bff0dd" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  if(!nt)for(let k=0;k<5;k++){const a=-2.2+k*.42;s+=`<circle cx="${(250+Math.cos(a)*(118+k%2*16)).toFixed(0)}" cy="${(165+Math.sin(a)*(96+k%2*12)).toFixed(0)}" r="${7-k%2*2}" fill="#4c6ef5" opacity=".8"/>`}
+  if(pm){s+='<rect x="212" y="107" width="26" height="24" rx="6" fill="#e8590c"/><rect x="262" y="107" width="26" height="24" rx="6" fill="#e8590c"/>';
+    s+='<path d="M225 104 L225 72" stroke="#e8590c" stroke-width="6" stroke-linecap="round"/><path d="M215 82 L225 68 L235 82" fill="#e8590c"/>';
+    s+='<path d="M275 104 L275 72" stroke="#e8590c" stroke-width="6" stroke-linecap="round"/><path d="M265 82 L275 68 L285 82" fill="#e8590c"/>';
+    s+='<rect x="196" y="48" width="30" height="16" rx="8" fill="#c2255c"/><rect x="286" y="44" width="30" height="16" rx="8" fill="#c2255c"/>';}
+  if(mu)for(let k=0;k<7;k++){const x=146+k*34,y=k%2?212:116;s+=`<text x="${x}" y="${y}" font-family="Nunito" font-weight="800" font-size="19" fill="#c2255c">✶</text>`}
+  const lab=[sl&&'gleivių apsiaustas',nf&&'be žiuželio',nt&&'tyli',pm&&'išstumia vaistus',mu&&'kaupia mutacijas'].filter(Boolean);
+  s+=`<text x="250" y="304" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="currentColor">${lab.length?lab.join(' · '):'dar nepasikeitusi'}</text>`;
+  bug.innerHTML=s;
+}
+bugDraw();
+$('#genes').addEventListener('click',e=>{
+  const b=e.target.closest('.gene');if(!b)return;
+  const id=b.dataset.id,g=GI.find(x=>x.id===id);
+  if(on.has(id))on.delete(id);else on.add(id);
+  b.setAttribute('aria-pressed',on.has(id));
+  bugDraw();
+  $('#geneDet').textContent=isP()?g.p:g.g;
+  $('#bugT').textContent=on.size===0?'Vėl paprasta bakterija, ką tik patekusi į kvėpavimo takus.':
+    (on.has(id)?g.say:'Šis pokytis atšauktas.')+(on.size===5?' Visi penki pokyčiai surinkti: štai bakterija, kokią randame po daugelio metų plaučiuose.':'');
+  if(on.size===5&&$('#s4').hidden){$('#s4').hidden=false;setTimeout(()=>$('#s4').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),600)}
+});
+
+/* ---------- mode ---------- */
+function setMode(m){
+  document.body.dataset.m=m;
+  document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  try{localStorage.setItem('mokslas-mode',m)}catch(e){}
+  mapDraw();bugDraw();
+  const cur=[...on].pop();if(cur){const g=GI.find(x=>x.id===cur);if(g)$('#geneDet').textContent=isP()?g.p:g.g}
+}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+let mm='p';try{mm=localStorage.getItem('mokslas-mode')||'p'}catch(e){}
+setMode(mm);
+}
+</script>
+</body>
+</html>
